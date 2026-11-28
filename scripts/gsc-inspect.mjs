@@ -14,6 +14,6 @@ for (const u of urls) {
   const x = (j.inspectionResult || {}).indexStatusResult || {};
   const state = r.ok ? (x.coverageState || x.verdict || '(no state)') : 'ERROR ' + r.status + ' ' + JSON.stringify(j).slice(0, 120);
   tally.set(state, (tally.get(state) || 0) + 1);
-  console.log(state + ' | crawled ' + (x.lastCrawlTime || '-').slice(0, 10) + ' | google canonical ' + (x.googleCanonical || '-').replace('https://klifemap.ai', '') + ' | robots ' + (x.robotsTxtState || '-') + ' | fetch ' + (x.pageFetchState || '-') + ' | ' + u.replace(/^https:\/\/[^/]+/, ''));
+  console.log(state + ' | crawled ' + (x.lastCrawlTime || '-').slice(0, 10) + ' | google canonical ' + (x.googleCanonical || '-').replace(/^https:\/\/[^/]+/, '') + ' | robots ' + (x.robotsTxtState || '-') + ' | fetch ' + (x.pageFetchState || '-') + ' | ' + u.replace(/^https:\/\/[^/]+/, ''));
 }
 console.log('SUMMARY ' + [...tally.entries()].map(([k, v]) => k + ': ' + v).join(' · '));
