@@ -2,7 +2,7 @@
 // ga4-klm-page-source.mjs — KLifeMap, last 28 days: for landing pages whose path matches a prefix, users by session source.
 // usage: node scripts/ga4-klm-page-source.mjs [prefix ...]     default: /unse /horoscope.html /
 import { 토큰받기 } from './ga4-report.mjs';
-const property = '549135289';
+const property = process.env.GA4_PROPERTY || '549135289';
 const prefixes = process.argv.slice(2).length ? process.argv.slice(2) : ['/unse', '/horoscope.html', '/'];
 import fs from 'node:fs';
 // key file location comes from the environment or the repo .env (the value is never printed)
