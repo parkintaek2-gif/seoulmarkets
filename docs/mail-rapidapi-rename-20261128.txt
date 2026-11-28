@@ -1,0 +1,23 @@
+Hello RapidAPI Support,
+
+We are the provider of the API listed at
+RapidAPI Hub (API ID: api_d6a7e86d-6af3-4ca9-9139-f0c20b2c5148, current slug: seoulmarkets-korean-broker-ratings-and-trade-data7).
+
+We would like to rename this API. Studio has no name field under Hub Listing > General, and the updateApi request returns "You are not authorized to update externalCustomId or name field", so we understand a rename has to be done on your side.
+
+Current name:
+SeoulMarkets Korean Broker Ratings and Trade Data
+
+New name:
+SeoulMarkets: Korea, Japan, Taiwan and UAE Company Filings Data
+
+Reason: the API no longer serves broker ratings or trade data as its main content. It now returns company financials, valuation, 5% ownership filings and convertible bond filings for listed companies in Korea, Japan, Taiwan and the UAE. The description, README and endpoint definitions were already updated on 28 November 2026; only the name is out of date and now misdescribes the product.
+
+If the slug can be changed as well, we would prefer: seoulmarkets-asia-company-filings. If changing the slug would break existing links, please keep the slug and change only the display name.
+
+The API has no paid subscribers at the moment, so the change does not affect any customer.
+
+Thank you,
+SeoulMarkets (KLifeDesign InC.)
+admin@klifedesign.net
+https://seoulmarkets.com
