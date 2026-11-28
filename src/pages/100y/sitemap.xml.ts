@@ -445,6 +445,7 @@ export const GET: APIRoute = () => {
     { path: '/high-school-type-mix-by-province', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-28 — 국민연금 수급현황 지면 2장 */
     { path: '/pension-recipients-by-age', priority: '0.7', changefreq: 'yearly' },
+    { path: '/pension-start-age-by-birth-year', priority: '0.7', changefreq: 'yearly' },
     { path: '/pension-amount-by-age-region', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-29 — 시군구 학교 수·학생 수 지면 6장, 증여재산공제 1장(네이버 자동완성 근거 확인분) */
     { path: '/high-school-count-by-area', priority: '0.7', changefreq: 'yearly' },
