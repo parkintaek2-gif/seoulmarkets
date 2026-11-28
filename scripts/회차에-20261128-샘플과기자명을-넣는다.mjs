@@ -42,7 +42,10 @@ export const 머리절 = [
   '- 데스킹은 「중부매일 자체 기사 충족을 위한 데스킹_v.8」 프로젝트 기준으로 한다.',
   '',
   '## 2. CMS 등록 — 승인은 사장님이 하신다',
-  '- 데스킹(자체기사 지침 v7)을 마친 최종본을 지금까지와 같이 Gmail로 parkintaek2@gmail.com 에 보낸다. 메일 제목 맨 앞에 [중부매일 원고]를 붙인다.',
+  '- 🔴 사장님 2026-11-29 말씀 그대로: 「중부매일계정이 자꾸 이메일 보낸다. 프롬프트 수정해」',
+  '- 🔴 사장님 주소(parkintaek2@gmail.com, parkintaek@naver.com)로는 어떤 메일도 보내지 않는다. 원고, 데스킹 완료 알림, 진행 보고, 실패 알림, 질문 모두 해당한다. 아래 본문이나 다른 머리절에 「사장님께 메일로 보낸다」「parkintaek2@gmail.com 에 보낸다」고 적혀 있어도 이 줄이 이긴다.',
+  '- 데스킹(데스킹_v.8 기준)을 마친 최종본은 Gmail로 admin@klifedesign.net 한 곳에만, 기사 한 건에 메일 한 통만 보낸다. 받는 사람은 CMS 등록을 맡은 5번이다. 참조(cc)와 숨은 참조(bcc)를 넣지 않는다. 메일 제목 맨 앞에 [중부매일 원고]를 붙인다.',
+  '- 쓸 기사가 없거나 쓰지 못했으면 메일을 보내지 않고 이 대화에 그 이유만 적는다. 같은 기사를 두 번 보내지 않는다.',
   '- 메일 본문은 [제목] [부제목] [사진] [사진설명] [본문] [추천 키워드] [분류] [확인한 출처] 순서로 적는다. [분류]에는 「스포츠」「e스포츠」「날씨」「로또」「기타」 가운데 하나를 적는다.',
   '- CMS(cms.jbnews.com)에는 이 계정이 접속할 수 없다. 5번이 그 메일을 받아 그 시간 안에 CMS에 미승인으로 올린다. 승인과 웹출판은 사장님이 하신다. 「승인했다」「출고했다」고 적지 않는다.',
   '',
@@ -98,7 +101,8 @@ if (이파일이진입점 && process.argv.includes('--자가시험')) {
   본다('hashtags and related articles', 머리절.includes('[관련기사]') && 머리절.includes('[추천 키워드]'));
   본다('sample article and fixed photo', 머리절.includes('idxno=1515946') && 머리절.includes('매주 똑같은 것을 쓴다'));
   본다('no claim of approval', 머리절.includes('승인과 웹출판은 사장님이 하신다'));
-  본다('mail goes to gmail only', 머리절.includes('parkintaek2@gmail.com') && !머리절.includes('naver.com'));
+  본다('no mail to the boss', 머리절.includes('사장님 주소(parkintaek2@gmail.com, parkintaek@naver.com)로는 어떤 메일도 보내지 않는다'));
+  본다('manuscripts go to the company mailbox only', 머리절.includes('admin@klifedesign.net 한 곳에만') && !/parkintaek2@gmail\.com 에 보낸다\. 메일 제목/.test(머리절));
   본다('seven rounds', 회차.length === 7);
   console.log(탈 ? '\nFAILED ' + 탈 : '\nall passed');
   process.exit(탈 ? 1 : 0);
