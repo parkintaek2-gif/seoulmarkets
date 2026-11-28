@@ -1,0 +1,62 @@
+---
+/**
+ * AreaCountTables — 학교 수를 시도 표와 시군구 전체 표로 놓는다 (2026-11-29 · 1번)
+ * 시군구 표는 가나다순 전체다. 자기 동네를 찾는 사람이 한 번에 찾도록 줄이지 않는다.
+ * 시도 표는 시도들을 넘길 때만 나온다.
+ */
+export interface 시도행 { 이름: string; 칸: string[] }
+export interface 구행 { 시도: string; 구: string; 링크: string | null; 칸: string[] }
+export interface Props {
+  시도머리?: string[];
+  시도들?: 시도행[];
+  구머리?: string[];
+  구들?: 구행[];
+  시도제목?: string;
+  구제목?: string;
+  구설명?: string;
+}
+const { 시도머리, 시도들, 구머리, 구들, 시도제목, 구제목, 구설명 } = Astro.props;
+---
+
+{시도들 && 시도머리 && (
+  <>
+    <h2>{시도제목}</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>시·도</th>{시도머리.map((h) => <th>{h}</th>)}</tr></thead>
+        <tbody>
+          {시도들.map((x) => (
+            <tr>
+              <th>{x.이름}</th>
+              {x.칸.map((c) => <td class="num">{c}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </>
+)}
+
+{구들 && 구머리 && (
+<>
+<h2>{구제목}</h2>
+{구설명 && <p class="note">{구설명}</p>}
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>지역</th>{구머리.map((h) => <th>{h}</th>)}</tr></thead>
+    <tbody>
+      {구들.map((r) => (
+        <tr>
+          <th>{r.링크 ? <a href={r.링크}>{r.시도} {r.구}</a> : <>{r.시도} {r.구}</>}</th>
+          {r.칸.map((c) => <td class="num">{c}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</>
+)}
+
+<style>
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>

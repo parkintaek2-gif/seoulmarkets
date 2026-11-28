@@ -1,0 +1,124 @@
+---
+/**
+ * /100y/elementary-school-count-by-area — 시·군·구별 초등학교 수
+ *
+ * 출처  NEIS 학교기본정보 초등학교 — src/data/100yearmap/elementary.json
+ *       이 쪽에서 한 일은 주소로 시도·시군구를 가르고 학교를 센 것뿐이다. 계산은 src/lib/school-count-area.ts 한 곳에서 한다.
+ * 글감 근거(2026-11-29 · 네이버 자동완성에 뜨는 말): 「진주시 초등학교 수」「진주 초등학교 개수」「전국 초등학교 수」「전국 초등학교 숫자」
+ * ⛔ 「많다·적다」를 좋고 나쁨으로 쓰지 않는다. 학교 수는 인구와 면적이 다른 곳끼리의 숫자라 견줄 때 조심한다고 지면에 적는다.
+ * ⛔ 원인 추측·조언은 싣지 않는다.
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+import AreaCountTables from '../../../components/AreaCountTables.astro';
+import { 초등줄, 초등못가름, 초등링크, 구로묶기, 시도로묶기, 수, 중앙, 시도순, 가나다, 출처NEIS } from '../../../lib/school-count-area';
+
+const 줄들 = 초등줄;
+const 구들 = 구로묶기(줄들);
+const 시도들 = 시도로묶기(줄들);
+const 전체 = 줄들.length;
+const 구가운데 = 중앙(구들.map((x) => x.곳))!;
+const 구많은순 = [...구들].sort((a, b) => b.곳 - a.곳 || 시도순(a, b));
+const 맨위 = 구많은순[0];
+const 둘째 = 구많은순[1];
+const 한곳뿐 = 구들.filter((x) => x.곳 === 1).length;
+const 시도표 = [...시도들].sort((a, b) => b.곳 - a.곳 || 가나다(a.시도, b.시도));
+const 시도많음 = 시도표[0];
+const 시도적음 = 시도표[시도표.length - 1];
+const 많은열다섯 = 구많은순.slice(0, 15);
+
+const TITLE = `전국 초등학교 ${수(전체)}곳 — 시·군·구별 초등학교 수, 가장 많은 곳은 ${맨위.시도} ${맨위.구} ${수(맨위.곳)}곳`;
+const desc = `NEIS 학교기본정보의 초등학교 ${수(전체)}곳을 주소로 시도·시군구 ${수(구들.length)}곳으로 셌습니다. 시군구별 가운데값은 ${수(구가운데)}곳이고, 가장 많은 곳은 ${맨위.시도} ${맨위.구} ${수(맨위.곳)}곳, 한 곳뿐인 시군구는 ${수(한곳뿐)}곳입니다.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: '초등학교 수 — 시도·시군구별',
+    description: desc,
+    creator: { '@type': 'Organization', name: '백년지도' },
+    sourceOrganization: { '@type': 'Organization', name: '교육부·한국교육학술정보원(NEIS)' },
+    spatialCoverage: '대한민국 시·도, 시·군·구',
+    variableMeasured: ['초등학교 수', '시군구'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '전국에 초등학교는 몇 곳인가요?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `NEIS 학교기본정보에서 문을 연 초등학교를 주소로 가른 결과 ${수(전체)}곳입니다. 시도별로는 ${시도많음.시도}가 ${수(시도많음.곳)}곳으로 가장 많고 ${시도적음.시도}가 ${수(시도적음.곳)}곳으로 가장 적습니다.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '초등학교가 가장 많은 시·군·구는 어디인가요?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${맨위.시도} ${맨위.구}가 ${수(맨위.곳)}곳으로 가장 많고, ${둘째.시도} ${둘째.구}가 ${수(둘째.곳)}곳으로 뒤를 잇습니다. 시군구 ${수(구들.length)}곳의 가운데값은 ${수(구가운데)}곳입니다.`,
+        },
+      },
+    ],
+  },
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>우리 동네 초등학교는<br class="pcbr" /> 몇 곳일까요</h1>
+  <p class="sub">
+    NEIS 학교기본정보에 오른 초등학교를 주소로 시도와 시군구에 나눠 셌습니다. 지금 문을 연 학교만이고, 공립과 사립을 합친 수입니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">전국 초등학교 — 문을 연 학교</p>
+    <p class="answer-num">{수(전체)}곳</p>
+    <p class="answer-sub">시군구 {수(구들.length)}곳 · 시군구별 가운데값 {수(구가운데)}곳 · 가장 많은 곳 {맨위.시도} {맨위.구} {수(맨위.곳)}곳 · 한 곳뿐인 시군구 {수(한곳뿐)}곳</p>
+  </div>
+
+  <AreaCountTables
+    시도제목="시도별 초등학교 수"
+    시도머리={['초등학교', '시군구', '시군구별 가운데값']}
+    시도들={시도표.map((x) => ({ 이름: x.시도, 칸: [`${수(x.곳)}곳`, `${수(x.구수)}곳`, `${수(중앙(구들.filter((g) => g.시도 === x.시도).map((g) => g.곳))!)}곳`] }))}
+    구제목="초등학교가 많은 시군구 15곳"
+    구머리={['초등학교']}
+    구들={많은열다섯.map((r) => ({ 시도: r.시도, 구: r.구, 링크: 초등링크(r.열쇠), 칸: [`${수(r.곳)}곳`] }))}
+  />
+  <p class="note">시도 표는 초등학교가 많은 순입니다. 시군구별 가운데값은 시군구 하나하나의 학교 수를 세워 가운데에 놓인 값입니다.</p>
+
+  <AreaCountTables
+    구제목={`우리 동네 찾기 — 시군구 ${수(구들.length)}곳 전체`}
+    구설명="자기 동네 이름을 눌러 그 지역 한 장으로 갈 수 있습니다. 시도·시군구 이름 순입니다."
+    구머리={['초등학교']}
+    구들={[...구들].sort(시도순).map((r) => ({ 시도: r.시도, 구: r.구, 링크: 초등링크(r.열쇠), 칸: [`${수(r.곳)}곳`] }))}
+  />
+
+  <h2>같은 표에서 읽히는 것</h2>
+  <ul>
+    <li>시도별로는 {시도많음.시도}가 {수(시도많음.곳)}곳으로 가장 많고 {시도적음.시도}가 {수(시도적음.곳)}곳으로 가장 적습니다.</li>
+    <li>시군구 하나로는 {맨위.시도} {맨위.구} {수(맨위.곳)}곳, {둘째.시도} {둘째.구} {수(둘째.곳)}곳 순으로 많습니다.</li>
+    <li>초등학교가 한 곳뿐인 시군구는 {수(한곳뿐)}곳입니다. 시군구 전체의 가운데값은 {수(구가운데)}곳입니다.</li>
+  </ul>
+
+  <h2>⚠ 이 표로 말할 수 없는 것</h2>
+  <ul>
+    <li>학교 수는 학교가 있는 곳 기준이고, 그 시군구의 인구·학생 수·면적은 반영하지 않았습니다. 인구와 면적이 다른 곳끼리 학교 수를 견줄 때는 이 점을 감안해야 합니다.</li>
+    <li>학교 수이지 학생 수가 아닙니다. 초등학교는 이 자료에 학생 수가 없습니다.</li>
+    <li>주소로 시도·시군구를 가르지 못한 학교는 표에서 뺐고, 그 수는 {수(초등못가름)}곳입니다.</li>
+    <li>주소에 시·도가 빠져 있는 한 곳(해창초등학교, 「평택시」로 시작)은 평택시가 경기도에만 있어 경기도 평택시로 셌습니다. 문 열 날이 아직 오지 않은 가칭·개교예정 학교 7곳과 재외한국학교는 뺐습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — {출처NEIS}, 초등학교, 2026년 기준 문을 연 학교. 시군구는 학교 주소의 시·도와 시·군·구 이름으로 갈랐습니다.
+  </p>
+
+  <p class="note">
+    <a href="/school-count-by-province">→ 시도별 초·중·고 학교 수</a><br /><a href="/elementary">→ 초등학교는 몇 살인가요</a>
+  </p>
+
+  <HundredAgeWalk 키="elementary-school-count-by-area" />
+  <NextQuestionBrief 모은것="NEIS 초등학교 학교기본정보를 주소로 시도·시군구별로 센 실측" />
+</HundredYear>
