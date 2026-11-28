@@ -11,7 +11,9 @@ const keyFile = process.env.GOOGLE_APPLICATION_CREDENTIALS || ((envText.match(/^
 const token = await 토큰받기(JSON.parse(fs.readFileSync(keyFile, 'utf8')), 'https://www.googleapis.com/auth/analytics.readonly');
 const res = await fetch('https://analyticsdata.googleapis.com/v1beta/properties/' + property + ':runReport', {
   method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
-  body: JSON.stringify({ dateRanges: [{ startDate: '28daysAgo', endDate: 'today' }], dimensions: [{ name: 'landingPage' }, { name: 'sessionSource' }, { name: 'sessionMedium' }], metrics: [{ name: 'totalUsers' }, { name: 'sessions' }], limit: 5000 }),
+  body: JSON.stringify({ dateRanges: [{ startDate: '28daysAgo', endDate: 'today' }], dimensions: [{ name: 'landingPage' }, { name: 'sessionSource' }, { name: 'sessionMedium' }], metrics: [{ name: 'totalUsers' }, { name: 'sessions' }], limit: 20000,
+    // the property holds several sites: always restrict to one host (default klifemap.ai, override with GA4_HOST)
+    dimensionFilter: { filter: { fieldName: 'hostName', stringFilter: { matchType: 'EXACT', value: process.env.GA4_HOST || 'klifemap.ai' } } } }),
 });
 const j = await res.json();
 if (!res.ok) { console.log('GA4 error ' + res.status + ' ' + JSON.stringify(j).slice(0, 300)); process.exit(1); }
