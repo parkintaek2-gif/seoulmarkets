@@ -124,25 +124,32 @@ async function 시트읽는다() {
 
 /** 읽은 표에서 기자 줄을 찾는다. rows[r] 이 시트의 r 번째 줄이다(rows[0] 은 표의 빈 머리줄, rows[1] 이 머리글). */
 export function 짜임(rows) {
-  if (!rows[1] || rows[1][1] !== '기자명') return { 탈: '머리글 줄(B1 = 기자명)을 못 찾았다' };
+  /* [2026-11-29] the number column was removed from the sheet, so the name column moved from B to A. Find it each run. */
+  const N = rows[1] ? rows[1].indexOf('기자명') : -1;
+  if (N < 0 || N > 3) return { 탈: '머리글 줄에서 기자명 칸을 못 찾았다' };
   const 기자들 = [];
   for (let r = 2; r < rows.length; r += 1) {
-    if (rows[r][1] === '합계') break;
-    if (!rows[r][1]) return { 탈: r + '줄에 기자명이 없다 — 시트 구조가 달라졌다' };
-    기자들.push({ 기자: rows[r][1], 줄: r });
+    if (rows[r][N] === '합계') break;
+    if (!rows[r][N]) return { 탈: r + '줄에 기자명이 없다 — 시트 구조가 달라졌다' };
+    기자들.push({ 기자: rows[r][N], 줄: r });
   }
   if (new Set(기자들.map((x) => x.기자)).size !== 기자들.length) return { 탈: '같은 기자명이 두 줄 있다' };
-  return { 기자들 };
+  return { 기자들, 이름표칸: N, 이름열: String.fromCharCode(65 + N) };
 }
 
 /** 머리글을 화면에서 읽어 달 열을 찾는다 — 「11월 전체」「11월 보도자료」 꼴. (표 읽기는 숫자 열의 머리글을 비워 준다) */
-async function 머리글읽는다() {
+async function 머리글읽는다(이름표칸 = 1) {
   const 낸것 = { 열: [], 탈: '' };
   await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/edit#gid=' + 시트gid, async (c) => {
     const h = 시트손(c);
     await 자리잡기(c, { 최대: 60000 }); await 쉰다(7000);
     await c.보내기('Page.bringToFront', {}).catch(() => {});
-    for (let i = 2; i < 40; i += 1) {
+    {
+      /* the name column must really be where the table said it is — otherwise every cell address is off by one */
+      const 이름머리 = await h.go(String.fromCharCode(65 + 이름표칸) + '1');
+      if (이름머리.bar !== '기자명') { 낸것.탈 = String.fromCharCode(65 + 이름표칸) + '1 이 기자명이 아니다 (' + 이름머리.bar + ')'; return; }
+    }
+    for (let i = 이름표칸 + 1; i < 40; i += 1) {
       const 열 = i < 26 ? String.fromCharCode(65 + i) : 'A' + String.fromCharCode(65 + i - 26);
       const s = await h.go(열 + '1');
       if (s.tab !== 시트이름 || s.box !== 열 + '1') { 낸것.탈 = 열 + '1 로 가지 못했다 (' + s.tab + ' ' + s.box + ')'; return; }
@@ -155,7 +162,7 @@ async function 머리글읽는다() {
 }
 
 /** 칸 하나에 값을 넣고 그 칸을 다시 읽어 확인한다 */
-async function 시트에넣는다(넣을것들) {
+async function 시트에넣는다(넣을것들, 이름열 = 'B') {
   const 말 = [];
   await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/edit#gid=' + 시트gid, async (c) => {
     const h = 시트손(c);
@@ -163,10 +170,21 @@ async function 시트에넣는다(넣을것들) {
     await c.보내기('Page.bringToFront', {}).catch(() => {});
     for (const x of 넣을것들) {
       /* 넣기 직전에 그 줄의 기자명을 다시 본다 — 그 사이 누가 정렬 버튼을 눌렀으면 줄이 바뀌었을 수 있다 */
-      const 이름칸 = await h.go('B' + x.줄);
-      if (이름칸.tab !== 시트이름 || 이름칸.bar !== x.기자) { 말.push('🔴 ' + x.칸 + ' — B' + x.줄 + ' 이 ' + x.기자 + ' 가 아니다(' + 이름칸.bar + '). 넣지 않았다'); continue; }
+      const 이름칸 = await h.go(이름열 + x.줄);
+      if (이름칸.tab !== 시트이름 || 이름칸.bar !== x.기자) { 말.push('🔴 ' + x.칸 + ' — ' + 이름열 + x.줄 + ' 이 ' + x.기자 + ' 가 아니다(' + 이름칸.bar + '). 넣지 않았다'); continue; }
+      /* [2026-11-29] one value was typed into the NAME cell (A8) instead of C8: the cursor had not left the name cell yet.
+         Wait before typing, and after typing check that the name cell still holds the reporter's name. Stop at the first damage. */
+      await 쉰다(600);
       const r = await h.typeDown(x.열, x.줄, [x.값], 시트이름);
       const 뒤 = await h.go(x.칸);
+      const 이름뒤 = await h.go(이름열 + x.줄);
+      if (이름뒤.bar !== x.기자) {
+        말.push('🔴 ' + 이름열 + x.줄 + ' 이름 칸이 바뀌었다(' + 이름뒤.bar + '). ' + x.기자 + ' 로 되돌린다');
+        await 쉰다(600); await h.typeDown(이름열, x.줄, [x.기자], 시트이름);
+        const 되돌림 = await h.go(이름열 + x.줄);
+        말.push((되돌림.bar === x.기자 ? '✔ ' : '🔴 ') + 이름열 + x.줄 + ' 되돌림 — 지금 ' + 되돌림.bar + '. 여기서 멈춘다');
+        break;
+      }
       const 맞다 = r.ok && 뒤.bar === String(x.값);
       말.push((맞다 ? '✔ ' : '🔴 ') + x.칸 + ' ' + x.기자 + ' ' + x.머리 + ' ' + x.있던 + ' → ' + x.값 + (맞다 ? '' : ' · 지금 ' + 뒤.bar + (r.why ? ' · ' + r.why : '')));
     }
@@ -187,7 +205,7 @@ const 끝낸다 = (끝값) => { fs.writeFileSync(기록곳, JSON.stringify(기�
 const 전표 = await 시트읽는다();
 const 짬 = 짜임(전표);
 if (짬.탈) { 기록.탈.push(짬.탈); 끝낸다(1); }
-const 머리 = await 머리글읽는다();
+const 머리 = await 머리글읽는다(짬.이름표칸);
 if (머리.탈) { 기록.탈.push(머리.탈); 끝낸다(1); }
 const 달열 = 머리.열.filter((x) => x.달 && (x.갈래 === '전체' || x.갈래 === '보도자료'));
 const 해 = 전날.getFullYear();
@@ -229,7 +247,7 @@ for (const t of 기록.알림) console.log('⚠ ' + t);
 if (인자('--잰다')) 끝낸다(기록.탈.length ? 1 : 0);
 
 if (넣을것들.length) {
-  기록.넣은말 = await 시트에넣는다(넣을것들);
+  기록.넣은말 = await 시트에넣는다(넣을것들, 짬.이름열);
   for (const t of 기록.넣은말) { console.log(t); if (t.startsWith('🔴')) 기록.탈.push(t); }
   await 쉰다(6000);
   /* 다시 읽어 기자명으로 대조한다 (그 사이 정렬이 바뀌어도 맞게 본다) */
