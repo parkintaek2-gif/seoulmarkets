@@ -74,7 +74,7 @@ export async function 손님탭에서(할것, { 누구 = 값, 뿌리 = 'http://1
   const b = await 퍼펫().connect({ browserURL: 뿌리, defaultViewport: null });
   let ctx;
   try {
-    ctx = await b.createBrowserContext();
+    ctx = (await import('./no-ga.mjs')).noGa(await b.createBrowserContext());
     const page = await ctx.newPage();
     await 이름대기(page, 누구);
     try {

@@ -49,7 +49,7 @@ export async function 빈컨텍스트(b, { 격리 = true } = {}) {
     };
   }
   try {
-    const 컨텍스트 = await b.createBrowserContext();
+    const 컨텍스트 = (await import('./lib/no-ga.mjs')).noGa(await b.createBrowserContext());
     return { 컨텍스트, 격리됐나: true, 닫기: async () => { try { await 컨텍스트.close(); } catch { /* 이미 닫혔다 */ } } };
   } catch (e) {
     const 컨텍스트 = b.defaultBrowserContext();
