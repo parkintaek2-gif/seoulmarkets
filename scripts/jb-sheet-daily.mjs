@@ -9,7 +9,7 @@
  *
  * 무엇을 넣나
  *   · 그 달 1일부터 «전날»까지의 누계를 그 달 열에 넣는다 (D = 11월, E = 12월. 머리글을 읽어 정한다)
- *   · 전체     = CMS 통계 > 기자별통계(기준=승인)의 승인 건수
+ *   · 전체     = CMS 기사검색(검색섹션 전체 + 기자명 + 기간)의 「전체 N건」 (사장님 2026-11-29. 통계 화면 값은 대조용 알림으로만 쓴다)
  *   · 보도자료 = CMS 기사검색(보도자료 S1N31 + 기자명 + 기간)의 「전체 N건」
  *   · 기사분류·기자명이 바뀌면 지난 달 값도 달라지므로, 시트에 있는 달 열(끝난 달 포함)을 날마다 전부 다시 잰다
  *
@@ -79,10 +79,10 @@ async function 통계읽는다(기간들) {
 }
 
 /* ── CMS 기사검색: 보도자료 + 기자명 + 기간 의 「전체 N건」 (읽기 전용) ── */
-async function 보도자료센다(기자들, 기간들) {
+async function 보도자료센다(기자들, 기간들, 섹션 = 'S1N31') {
   const 낸것 = {}; for (const k of Object.keys(기간들)) 낸것[k] = {};
   const 글 = (기자, g) => `(async () => {
-    const u = './articleList.html?sc_section_code=S1N31&sc_sub_section_code=&sc_serial_code=&sc_area=A&sc_level=&sc_article_type=&sc_view_level=&sc_sdate=${g.부터}&sc_edate=${g.까지}&sc_serial_number=&sc_word=&sc_word2=&sc_andor=OR&sc_order_by=E&view_type=sm&box_idxno=&sc_multi_code=&sc_is_image=&sc_is_movie=&sc_user_name=' + encodeURIComponent(${JSON.stringify(기자)}) + '&sc_article_source=&sc_send_id=&page=1';
+    const u = './articleList.html?sc_section_code=${섹션}&sc_sub_section_code=&sc_serial_code=&sc_area=A&sc_level=&sc_article_type=&sc_view_level=&sc_sdate=${g.부터}&sc_edate=${g.까지}&sc_serial_number=&sc_word=&sc_word2=&sc_andor=OR&sc_order_by=E&view_type=sm&box_idxno=&sc_multi_code=&sc_is_image=&sc_is_movie=&sc_user_name=' + encodeURIComponent(${JSON.stringify(기자)}) + '&sc_article_source=&sc_send_id=&page=1';
     const r = await fetch(u, { credentials: 'include' }); if (!r.ok) return JSON.stringify({ 탈: 'HTTP ' + r.status });
     const d = new DOMParser().parseFromString(await r.text(), 'text/html');
     const 글자 = d.body ? d.body.textContent : '';
@@ -217,6 +217,9 @@ if (!Object.keys(기간들).length) { 기록.탈.push('잴 달 열이 없다'); 
 
 const 통계 = await 통계읽는다(기간들);
 const 보도 = await 보도자료센다(짬.기자들.map((x) => x.기자), 기간들);
+/* boss 2026-11-29 (two screenshots): 전체 = 기사검색 with 검색섹션 「전체」 + 기자이름, 보도자료 = 기사검색 with 검색섹션 「보도자료」, 일반 = 전체 - 보도자료.
+   Until then 전체 came from 통계 > 기자별통계, which counted differently (배시혜: 보도자료 came out larger than 전체). 통계 is kept only as a cross-check. */
+const 전체검색 = await 보도자료센다(짬.기자들.map((x) => x.기자), 기간들, '');
 
 const 넣을것들 = []; 기록.칸 = [];
 for (const d of 달열) {
@@ -226,7 +229,7 @@ for (const d of 달열) {
   for (const 사람 of 짬.기자들) {
     const 있던 = (전표[사람.줄][d.표칸] || '');
     let 잰 = null;
-    if (d.갈래 === '전체') 잰 = st.탈 ? null : (사람.기자 in st.사람 ? st.사람[사람.기자] : 0);
+    if (d.갈래 === '전체') { const a = 전체검색[d.달][사람.기자]; if (a && !a.탈) { 잰 = a.건수; if (!st.탈 && (사람.기자 in st.사람 ? st.사람[사람.기자] : 0) !== 잰) 기록.알림.push(d.달 + '월 ' + 사람.기자 + ': 기사검색 전체 ' + 잰 + '건, 통계 화면 ' + (사람.기자 in st.사람 ? st.사람[사람.기자] : 0) + '건 (기사검색 값을 넣는다)'); } else 기록.탈.push(d.달 + '월 ' + 사람.기자 + ' 전체를 재지 못했다 — ' + (a ? a.탈 : '결과 없음')); }
     else { const b = 보도[d.달][사람.기자]; if (b && !b.탈) 잰 = b.건수; else 기록.탈.push(d.달 + '월 ' + 사람.기자 + ' 보도자료를 재지 못했다 — ' + (b ? b.탈 : '결과 없음')); }
     /* 재지 못했으면 그대로 · 같으면 그대로 · 비어 있던 칸에 0 이면 빈 채로 */
     const 넣는다 = !(잰 === null || String(잰) === 있던 || (있던 === '' && 잰 === 0));
