@@ -265,4 +265,11 @@ if (넣을것들.length) {
   }
   console.log(어긋남 ? '🔴 다시 읽어 보니 ' + 어긋남 + '곳이 어긋난다' : '✅ 다시 읽어 확인했다 — 넣은 값이 모두 맞고 기자명·번호는 그대로다');
 } else console.log('바뀔 칸이 없어 시트에 쓰지 않았다');
+/* 사장님 2026-11-29 — 「<일반>이 70을 초과하면 빨간색 글자로 할 것」. 숫자를 넣은 뒤 색을 맞춘다(숫자는 건드리지 않는다). */
+if (인자('--넣는다') && !기록.탈.length) {
+  const { spawnSync } = await import('node:child_process');
+  const 색 = spawnSync(process.execPath, ['scripts/jb-sheet-color.mjs'], { cwd: 'C:/Users/User/Documents/GitHub/dataeconomics', encoding: 'utf8', timeout: 600000 });
+  console.log(String(색.stdout || '').trim());
+  if (색.status !== 0) 기록.알림.push('일반 70 초과 빨간색 표시를 끝내지 못했다 (종료 코드 ' + 색.status + ')');
+}
 끝낸다(기록.탈.length ? 1 : 0);
