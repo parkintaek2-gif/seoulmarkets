@@ -292,7 +292,7 @@ async function 잰다() {
       let 전 = null; let 후 = null; let 탈 = null; let 자세히 = null;
       let 겹침 = null; let 겹침보기 = null; let 전자세히 = null;
       try {
-        const page = await b.newPage();
+        const page = await b.newPage(); await page.evaluateOnNewDocument(() => { try { localStorage.setItem('noga', '1'); } catch (e) {} });
         await page.setViewport({ width: 1366, height: 1000 });
         await page.goto(터 + 화.길, { waitUntil: 'networkidle2', timeout: 60000 });
         await 잠깐(1800);
