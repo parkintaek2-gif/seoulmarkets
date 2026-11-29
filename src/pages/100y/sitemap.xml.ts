@@ -455,6 +455,15 @@ export const GET: APIRoute = () => {
     { path: '/middle-school-count-by-area', priority: '0.7', changefreq: 'yearly' },
     { path: '/school-count-by-province', priority: '0.7', changefreq: 'yearly' },
     { path: '/gift-tax-allowance', priority: '0.7', changefreq: 'yearly' },
+    /* 2026-11-30 — 학생·학급·교원·특수학교·대학 수 지면 8장(네이버 자동완성 근거 확인분) */
+    { path: '/elementary-students-by-area', priority: '0.7', changefreq: 'yearly' },
+    { path: '/middle-students-by-area', priority: '0.7', changefreq: 'yearly' },
+    { path: '/students-by-province', priority: '0.7', changefreq: 'yearly' },
+    { path: '/elementary-class-count-by-area', priority: '0.7', changefreq: 'yearly' },
+    { path: '/special-school-by-province', priority: '0.7', changefreq: 'yearly' },
+    { path: '/teachers-by-province', priority: '0.7', changefreq: 'yearly' },
+    { path: '/university-count-by-province', priority: '0.7', changefreq: 'yearly' },
+    { path: '/junior-college-count-by-province', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-28 — 고등학교 학생 수 기준 지면 6장 */
     { path: '/high-private-student-share-by-province', priority: '0.7', changefreq: 'yearly' },
     { path: '/high-vocational-student-share-by-province', priority: '0.7', changefreq: 'yearly' },

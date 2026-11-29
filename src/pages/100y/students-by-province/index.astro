@@ -1,0 +1,143 @@
+---
+/**
+ * /100y/students-by-province — 초·중·고 학생 수·학급 수 (시도별, KOSIS 공표 2024)
+ *
+ * 출처  교육부·한국교육개발원 교육통계 「초등학교·중학교·고등학교 개황」 2024 — KOSIS 334/DT_1963003_002·003·004
+ *       (src/data/100yearmap/school-kosis-2024.json). 이 쪽에서 한 일은 세 학교급을 시도별로 나란히 놓고 더한 것뿐이다.
+ * 글감 근거(2026-11-30 · 네이버 자동완성에 뜨는 말): 「전국 학생수」「전국 초중고 학생수」「전국 고등학생 수」「서울 고등학생 수」「경기도 학생수 및 교원수」「고등학교 학급수」
+ * ⛔ 순위를 매기지 않는다. 원인 추측·조언은 싣지 않는다.
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+import AreaCountTables from '../../../components/AreaCountTables.astro';
+import { 단계, 수, 가나다, KOSIS출처, KOSIS표, 기준연도 } from '../../../lib/school-kosis';
+
+const 초 = 단계('초등학교');
+const 중 = 단계('중학교');
+const 고 = 단계('고등학교');
+const 맵 = (t: typeof 초) => new Map(t.시도.map((x) => [x.이름, x]));
+const 초맵 = 맵(초);
+const 중맵 = 맵(중);
+const 고맵 = 맵(고);
+const 행들 = 초.시도.map((x) => {
+  const a = 초맵.get(x.이름)!;
+  const b = 중맵.get(x.이름)!;
+  const c = 고맵.get(x.이름)!;
+  return { 이름: x.이름, 초: a.학생 as number, 중: b.학생 as number, 고: c.학생 as number, 합: (a.학생 as number) + (b.학생 as number) + (c.학생 as number), 초급: a.학급 as number, 중급: b.학급 as number, 고급: c.학급 as number, 급합: (a.학급 as number) + (b.학급 as number) + (c.학급 as number) };
+});
+const 표 = [...행들].sort((a, b) => b.합 - a.합 || 가나다(a.이름, b.이름));
+const 급표 = [...행들].sort((a, b) => b.급합 - a.급합 || 가나다(a.이름, b.이름));
+const 전국합 = (초.전국.학생 as number) + (중.전국.학생 as number) + (고.전국.학생 as number);
+const 전국급합 = (초.전국.학급 as number) + (중.전국.학급 as number) + (고.전국.학급 as number);
+const 맨위 = 표[0];
+const 둘째 = 표[1];
+const 맨아래 = 표[표.length - 1];
+const 서울 = 행들.find((x) => x.이름 === '서울특별시')!;
+const 경기 = 행들.find((x) => x.이름 === '경기도')!;
+
+const TITLE = `전국 초·중·고 학생 ${수(전국합)}명 — 시도별 학생 수, 초등 ${수(초.전국.학생)}명·중학교 ${수(중.전국.학생)}명·고등 ${수(고.전국.학생)}명`;
+const desc = `교육통계 ${기준연도}년 기준 초·중·고 학생은 모두 ${수(전국합)}명(초등 ${수(초.전국.학생)}, 중학교 ${수(중.전국.학생)}, 고등학교 ${수(고.전국.학생)})입니다. 시도별로는 ${맨위.이름} ${수(맨위.합)}명, ${둘째.이름} ${수(둘째.합)}명이 많고 ${맨아래.이름}은 ${수(맨아래.합)}명입니다. 학급 수도 함께 놓았습니다.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: '초·중·고 학생 수·학급 수 — 시도별',
+    description: desc,
+    creator: { '@type': 'Organization', name: '백년지도' },
+    sourceOrganization: { '@type': 'Organization', name: '교육부·한국교육개발원(국가데이터처 KOSIS)' },
+    spatialCoverage: '대한민국 시·도',
+    variableMeasured: ['초등학생 수', '중학생 수', '고등학생 수', '학급 수'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '전국 초·중·고 학생은 모두 몇 명인가요?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `교육통계 ${기준연도}년 기준 초등학생 ${수(초.전국.학생)}명, 중학생 ${수(중.전국.학생)}명, 고등학생 ${수(고.전국.학생)}명으로 세 학교급을 더하면 ${수(전국합)}명입니다. 특수학교와 각종학교는 더하지 않았습니다.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '서울과 경기도의 초·중·고 학생은 각각 몇 명인가요?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `서울특별시는 초등 ${수(서울.초)}명, 중학교 ${수(서울.중)}명, 고등학교 ${수(서울.고)}명으로 ${수(서울.합)}명이고, 경기도는 초등 ${수(경기.초)}명, 중학교 ${수(경기.중)}명, 고등학교 ${수(경기.고)}명으로 ${수(경기.합)}명입니다.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '전국 고등학교 학급은 몇 개인가요?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `교육통계 ${기준연도}년 기준 고등학교 학급은 ${수(고.전국.학급)}개, 중학교 ${수(중.전국.학급)}개, 초등학교 ${수(초.전국.학급)}개입니다.`,
+        },
+      },
+    ],
+  },
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>전국 초·중·고 학생은<br class="pcbr" /> 모두 몇 명일까요</h1>
+  <p class="sub">
+    {기준연도}년 교육통계의 초등학교·중학교·고등학교 학생 수와 학급 수를 시도별로 나란히 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">전국 초·중·고 학생 — 교육통계 {기준연도}년, 세 학교급 합</p>
+    <p class="answer-num">{수(전국합)}명</p>
+    <p class="answer-sub">초등 {수(초.전국.학생)}명 · 중학교 {수(중.전국.학생)}명 · 고등 {수(고.전국.학생)}명 · 학급 {수(전국급합)}개 (초등 {수(초.전국.학급)} · 중학교 {수(중.전국.학급)} · 고등 {수(고.전국.학급)})</p>
+  </div>
+
+  <AreaCountTables
+    시도제목="시도별 학생 수"
+    시도머리={['초등학생', '중학생', '고등학생', '세 학교급 합']}
+    시도들={표.map((x) => ({ 이름: x.이름, 칸: [`${수(x.초)}명`, `${수(x.중)}명`, `${수(x.고)}명`, `${수(x.합)}명`] }))}
+  />
+  <p class="note">학생이 많은 순입니다. 세 학교급 합은 초등·중학교·고등학교만 더한 값으로, 유치원·특수학교·각종학교·방송통신고는 들어 있지 않습니다.</p>
+
+  <AreaCountTables
+    시도제목="시도별 학급 수"
+    시도머리={['초등학교', '중학교', '고등학교', '세 학교급 합']}
+    시도들={급표.map((x) => ({ 이름: x.이름, 칸: [`${수(x.초급)}개`, `${수(x.중급)}개`, `${수(x.고급)}개`, `${수(x.급합)}개`] }))}
+  />
+  <p class="note">학급이 많은 순입니다.</p>
+
+  <h2>같은 표에서 읽히는 것</h2>
+  <ul>
+    <li>세 학교급을 더하면 {맨위.이름} {수(맨위.합)}명, {둘째.이름} {수(둘째.합)}명 순으로 많고 {맨아래.이름}이 {수(맨아래.합)}명으로 가장 적습니다.</li>
+    <li>서울특별시는 초등 {수(서울.초)}명·중학교 {수(서울.중)}명·고등학교 {수(서울.고)}명이고, 경기도는 초등 {수(경기.초)}명·중학교 {수(경기.중)}명·고등학교 {수(경기.고)}명입니다.</li>
+    <li>전국 학생 수는 초등 {수(초.전국.학생)}명, 중학교 {수(중.전국.학생)}명, 고등학교 {수(고.전국.학생)}명으로 학교급마다 다릅니다.</li>
+  </ul>
+
+  <h2>⚠ 이 표로 말할 수 없는 것</h2>
+  <ul>
+    <li>학생이 사는 곳이 아니라 학교가 있는 시도로 센 값입니다.</li>
+    <li>이 표는 {기준연도}년 한 해의 값이라 매년의 늘고 주는 모습을 보여 주지 못합니다.</li>
+    <li>학교급마다 다니는 나이 폭이 달라, 학교급끼리 학생 수를 견주어 나이별 인구가 많고 적다고 읽을 수 없습니다.</li>
+    <li>학급 수가 특수학급까지 합친 값인지는 이 페이지에서 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — {KOSIS출처}, 「초등학교 개황」({KOSIS표('초등학교')}), 「중학교 개황」({KOSIS표('중학교')}), 「고등학교 개황」({KOSIS표('고등학교')}). 이용허락범위: KOSIS 통계정보 활용약관 제8조 — 상업적 활용 가능.
+  </p>
+
+  <p class="note">
+    <a href="/elementary-students-by-area">→ 전국 초등학생 수, 시군구별</a>
+    <br />
+    <a href="/middle-students-by-area">→ 전국 중학생 수, 시군구별</a>
+    <br />
+    <a href="/high-school-students-by-area">→ 고등학교 학생 수, 시군구별</a>
+    <br />
+    <a href="/teachers-by-province">→ 시도별 초·중·고 교원 수</a>
+  </p>
+
+  <HundredAgeWalk 키="students-by-province" />
+  <NextQuestionBrief 모은것="교육통계 초·중·고 학생 수와 학급 수를 시도별로 나란히 놓은 실측" />
+</HundredYear>
