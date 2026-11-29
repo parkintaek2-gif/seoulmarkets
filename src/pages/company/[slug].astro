@@ -166,9 +166,16 @@ const yr = (n: number | null) =>
 const 리서치이름 = 리서치?.nameEn || nameEn;
 const 원 = (n: number | null) => (n == null ? '—' : `KRW ${Math.round(n).toLocaleString('en-GB')}`);
 const 리포트말 = 리서치 ? `${리서치.reports} ${리서치.brokerReports === 리서치.reports ? 'broker' : 'research'} report${리서치.reports === 1 ? '' : 's'}` : '';
+/* [2026-11-29 · 5번] 일본 지면은 제목에 「earnings results」를 넣은 뒤 그 말로 8~10위에 걸린다
+   (28일 실측: nippon express 노출 8·10위, stella chemifa 노출 2·8위, shiga bank 노출 1·10위).
+   한국 지면 제목에는 그 말이 한 번도 없었고(10-10 주석은 일본 지면 이야기였다), 그 말로 들어온 노출도 0이다.
+   한국 지면의 28일 구글 클릭이 0에 가까워 잃을 것이 작으므로 같은 형식으로 맞춘다. 리서치가 있는 회사의 제목은 그대로 둔다.
+   통했는지는 순위가 아니라 클릭 수로 잰다. 2주 뒤에도 노출이 없으면 되돌린다. */
+const 긴재무제목 = `${nameEn} (${code}) earnings results — revenue, profit and assets, FY${끝해 ?? '—'}`;
+const 재무제목 = 긴재무제목.length <= 60 || !끝해 ? 긴재무제목 : `${nameEn} (${code}) earnings results — FY${끝해}`;
 const title = 리서치 && 리서치.latestTargets.firms > 0 ? `${리서치이름} (${code}) target price & analyst ratings — ${리포트말}`
   : 리서치 ? `${리서치이름} (${code}) analyst ratings & research — ${리포트말}`
-  : `${nameEn} (${code}) — revenue, profit and assets, FY${끝해 ?? '—'}`;
+  : 재무제목;
 const 설명줄 = 마지막 && 마지막.revenue != null
   ? `${nameEn} (${code}${market ? `, ${market}` : ''}) reported KRW ${bn(마지막.revenue)}bn revenue in ${끝해}.`
   : `${nameEn} (${code}${market ? `, ${market}` : ''}) — reported financials from Korean regulatory filings.`;
