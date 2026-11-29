@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
-const id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA', gid = '1747466165', tab = '11월~ 기사량';
+const id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA', gid = process.env.JB_GID || '1747466165', tab = process.env.JB_TAB || '11월~ 기사량';
 const LIMIT = 70;
 const dry = process.argv.includes('--dry');
 const shot = process.argv.includes('--shot') ? process.argv[process.argv.indexOf('--shot') + 1] : '';
@@ -17,10 +17,11 @@ const rows = await 새탭에서('https://docs.google.com/spreadsheets/d/' + id +
 });
 // gviz row 0 is its own header line; sheet row n is rows[n]. Columns: A name, B/C/D = month 1 all/press/general, E/F/G = month 2.
 const head = rows.findIndex((r) => r[0] === '기자명');
-if (head < 0) { console.log('STOP no header row'); process.exit(1); }
+const only = !!process.env.JB_ONLY_LIST; // another tab: colour only the cells given on the command line
+if (head < 0 && !only) { console.log('STOP no header row'); process.exit(1); }
 const red = listAfter('--red'), black = listAfter('--black');
 const names = [];
-for (let i = head + 1; i < rows.length; i++) {
+for (let i = head + 1; !only && i < rows.length; i++) {
   const r = rows[i]; if (!r[0] || r[0] === '합계') continue;
   const sheetRow = i - head + 1;
   for (const [all, gen] of [['B', 3], ['E', 6]]) {

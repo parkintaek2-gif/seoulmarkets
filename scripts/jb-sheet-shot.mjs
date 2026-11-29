@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { 새탭에서, 자리잡기 } from './lib/cdp.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
-const id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA', gid = '1747466165';
+const id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA', gid = process.env.JB_GID || '1747466165';
 const [, , cell, out] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 await 새탭에서('https://docs.google.com/spreadsheets/d/' + id + '/edit#gid=' + gid, async (c) => {

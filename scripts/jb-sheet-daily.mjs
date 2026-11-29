@@ -282,5 +282,11 @@ if (인자('--넣는다') && !기록.탈.length) {
   const 색 = spawnSync(process.execPath, ['scripts/jb-sheet-color.mjs'], { cwd: 'C:/Users/User/Documents/GitHub/dataeconomics', encoding: 'utf8', timeout: 600000 });
   console.log(String(색.stdout || '').trim());
   if (색.status !== 0) 기록.알림.push('일반 70 초과 빨간색 표시를 끝내지 못했다 (종료 코드 ' + 색.status + ')');
+  /* boss 2026-11-29: "11월 거는 두 군데 같이 수정해" — November also lives in the yearly tab (기사량=지역+보도자료 후). */
+  if (기간들['11']) {
+    const 연 = spawnSync(process.execPath, ['scripts/jb-sheet-year-sync.mjs', '11', '--write'], { cwd: 'C:/Users/User/Documents/GitHub/dataeconomics', encoding: 'utf8', timeout: 900000 });
+    console.log(String(연.stdout || '').trim().split(String.fromCharCode(10)).slice(-4).join(String.fromCharCode(10)));
+    if (연.status !== 0) 기록.알림.push('연간 탭의 11월 값을 맞추지 못했다 (종료 코드 ' + 연.status + ')');
+  }
 }
 끝낸다(기록.탈.length ? 1 : 0);
