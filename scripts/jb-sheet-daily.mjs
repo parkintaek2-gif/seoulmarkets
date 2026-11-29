@@ -33,10 +33,11 @@ import path from 'node:path';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 import { 검색화면, 서식채우기글, 검색누르기글 } from './중부매일-기사검색.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
+import { countUnapproved } from './jb-unapproved-count.mjs';
 
 const 시트id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA';
 const 시트gid = '1747466165';
-const 시트이름 = '기사-보도자료';
+const 시트이름 = '11월~ 기사량';
 const 곳간 = 'docs/자국/중부매일-시트-일일';
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 const 두자 = (n) => String(n).padStart(2, '0');
@@ -221,6 +222,13 @@ const 보도 = await 보도자료센다(짬.기자들.map((x) => x.기자), 기�
    Until then 전체 came from 통계 > 기자별통계, which counted differently (배시혜: 보도자료 came out larger than 전체). 통계 is kept only as a cross-check. */
 const 전체검색 = await 보도자료센다(짬.기자들.map((x) => x.기자), 기간들, '');
 
+/* boss 2026-11-29 22:50: "기자별로 전체기사 수에서 미승인기사 수는 제외해". The article search counts unapproved articles too,
+   so the unapproved ones of the period (read from the approval screen) are subtracted from 전체, and from 보도자료 when they are press releases. */
+const 미승인 = await countUnapproved(기간들);
+if (미승인.err) 기록.탈.push('미승인 기사 수를 재지 못했다 — ' + 미승인.err);
+const 뺄 = (달, 기자, 갈래) => { const o = (미승인.minus[달] || {})[기자]; return o ? (갈래 === '전체' ? o.all : o.press) : 0; };
+for (const [달, m] of Object.entries(미승인.minus)) for (const [기자, o] of Object.entries(m)) if (o.all || o.press) 기록.알림.push(달 + '월 ' + 기자 + ': 미승인 ' + o.all + '건(보도자료 ' + o.press + '건)을 뺐다');
+
 const 넣을것들 = []; 기록.칸 = [];
 for (const d of 달열) {
   if (!기간들[d.달]) continue;
@@ -229,8 +237,8 @@ for (const d of 달열) {
   for (const 사람 of 짬.기자들) {
     const 있던 = (전표[사람.줄][d.표칸] || '');
     let 잰 = null;
-    if (d.갈래 === '전체') { const a = 전체검색[d.달][사람.기자]; if (a && !a.탈) { 잰 = a.건수; if (!st.탈 && (사람.기자 in st.사람 ? st.사람[사람.기자] : 0) !== 잰) 기록.알림.push(d.달 + '월 ' + 사람.기자 + ': 기사검색 전체 ' + 잰 + '건, 통계 화면 ' + (사람.기자 in st.사람 ? st.사람[사람.기자] : 0) + '건 (기사검색 값을 넣는다)'); } else 기록.탈.push(d.달 + '월 ' + 사람.기자 + ' 전체를 재지 못했다 — ' + (a ? a.탈 : '결과 없음')); }
-    else { const b = 보도[d.달][사람.기자]; if (b && !b.탈) 잰 = b.건수; else 기록.탈.push(d.달 + '월 ' + 사람.기자 + ' 보도자료를 재지 못했다 — ' + (b ? b.탈 : '결과 없음')); }
+    if (d.갈래 === '전체') { const a = 전체검색[d.달][사람.기자]; if (a && !a.탈 && !미승인.err) { 잰 = a.건수 - 뺄(d.달, 사람.기자, '전체'); if (!st.탈 && (사람.기자 in st.사람 ? st.사람[사람.기자] : 0) !== 잰) 기록.알림.push(d.달 + '월 ' + 사람.기자 + ': 기사검색 전체 ' + 잰 + '건, 통계 화면 ' + (사람.기자 in st.사람 ? st.사람[사람.기자] : 0) + '건 (기사검색 값을 넣는다)'); } else 기록.탈.push(d.달 + '월 ' + 사람.기자 + ' 전체를 재지 못했다 — ' + (a ? a.탈 : '결과 없음')); }
+    else { const b = 보도[d.달][사람.기자]; if (b && !b.탈 && 미승인.err) 잰 = null; else if (b && !b.탈) 잰 = b.건수 - 뺄(d.달, 사람.기자, '보도'); else 기록.탈.push(d.달 + '월 ' + 사람.기자 + ' 보도자료를 재지 못했다 — ' + (b ? b.탈 : '결과 없음')); }
     /* 재지 못했으면 그대로 · 같으면 그대로 · 비어 있던 칸에 0 이면 빈 채로 */
     const 넣는다 = !(잰 === null || String(잰) === 있던 || (있던 === '' && 잰 === 0));
     기록.칸.push({ 칸: d.열 + 사람.줄, 기자: 사람.기자, 머리: d.머리, 있던, 잰, 넣는다 });
