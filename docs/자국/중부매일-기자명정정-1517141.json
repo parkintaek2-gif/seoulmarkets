@@ -1,0 +1,10 @@
+{
+  "title": "손흥민 멀티골, LAFC 세인트루이스 4대 1 완파…PO 3차전행",
+  "byline": { "user_id": "jhlee", "user_name": "이지효 기자", "user_email": "jhlee@jbnews.com" },
+  "replace": [
+    {
+      "startsWith": "［중부매일 박인택 기자］",
+      "text": "［중부매일 이지효 기자］ 로스앤젤레스FC(LAFC) 손흥민이 미국 프로축구 메이저리그사커(MLS) 플레이오프에서 2골을 터뜨리며 팀의 탈락 위기를 막았다."
+    }
+  ]
+}

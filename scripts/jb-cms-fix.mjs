@@ -49,7 +49,10 @@ if (pi > 0) {
         hit[0].textContent = r.text; out.push(r.startsWith.slice(0, 20));
       }
       ed.setData(d.innerHTML);
-      return 'replaced ' + out.length;
+      // optional plan.byline = { user_id, user_name, user_email }: the three reporter fields of the form (boss 2026-11-29, byline correction)
+      const by = ${JSON.stringify(plan.byline || null)};
+      if (by) for (const k of ['user_id', 'user_name', 'user_email']) { const e = document.getElementsByName(k)[0]; if (!e) return 'STOP no field ' + k; e.value = by[k]; e.dispatchEvent(new Event('change', { bubbles: true })); }
+      return 'replaced ' + out.length + (by ? ' · byline set to ' + by.user_id : '');
     })()`, 25000));
     console.log(done);
     if (!/^replaced/.test(done)) return;
