@@ -11,6 +11,36 @@ export function getStaticPaths() {
 const { cat } = Astro.props;
 const articles = await publishedArticles(cat.slug);
 
+// [2026-11-29] Search visitors land here (GA4, 28 days: /equities is the top non-direct landing page) and found only an article list.
+// These are the site's own data tables for the section; labels state what each table holds. Add a row only for a page that exists.
+const DATA_LINKS: Record<string, { href: string; label: string }[]> = {
+  equities: [
+    { href: '/data/kospi-weights', label: 'KOSPI market cap by company' },
+    { href: '/data/valuation', label: 'PE, PBR and ROE by company' },
+    { href: '/data/largest-companies', label: 'Largest Korean companies, ranked four ways' },
+    { href: '/data/indices', label: 'All 168 KRX indices' },
+    { href: '/data/target-price-accuracy', label: 'Broker target price accuracy' },
+    { href: '/data/credit-balance', label: 'Margin-loan balance' },
+    { href: '/data/screener', label: 'Stock screener' },
+    { href: '/companies', label: 'Company pages A–Z' },
+  ],
+  fx: [{ href: '/data/fx-futures-listed-vs-traded', label: 'Currency futures: listed vs traded' }, { href: '/data/foreign-holdings', label: 'Who holds Korean securities abroad' }],
+  rates: [
+    { href: '/data/bond-boards', label: 'Bond yields on three boards' },
+    { href: '/data/fixed-variable-rate-share', label: 'Fixed vs floating-rate bank loans' },
+    { href: '/data/company-credit', label: 'Corporate credit grades' },
+  ],
+  commodities: [{ href: '/data/gold-bar-premium', label: 'Gold bar prices by size' }],
+  funds: [{ href: '/data/fund-shelf', label: 'Fund registrations by year and type' }],
+  macro: [
+    { href: '/data/trading-partners', label: 'Largest trading partners' },
+    { href: '/data/trade-by-product', label: 'Exports and imports by product' },
+    { href: '/data/real-wage-plateau', label: 'Real wages' },
+    { href: '/data/ppi-import-price-gap', label: 'Producer vs import prices' },
+  ],
+};
+const dataLinks = DATA_LINKS[cat.slug] ?? [];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -34,6 +64,15 @@ const jsonLd = {
       <p>{cat.blurb}</p>
     </div>
 
+    {dataLinks.length > 0 && (
+      <nav class="cat-data" aria-label={cat.label + ' data tables'}>
+        <h2>Data tables</h2>
+        <ul>
+          {dataLinks.map((d) => (<li><a href={d.href}>{d.label}</a></li>))}
+        </ul>
+      </nav>
+    )}
+
     {
       articles.length === 0 ? (
         <p class="empty">Nothing filed in {cat.label} yet.</p>
@@ -49,3 +88,11 @@ const jsonLd = {
     <a class="backlink" href="/">&larr; All sections</a>
   </div>
 </Base>
+
+<style>
+  .cat-data { margin: 0 0 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+  .cat-data h2 { font-size: 0.95rem; margin: 0 0 0.6rem; }
+  .cat-data ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; }
+  .cat-data a { display: inline-block; padding: 0.4rem 0.7rem; border: 1px solid var(--rule); border-radius: 6px; font-size: 0.9rem; text-decoration: none; }
+  .cat-data a:hover { text-decoration: underline; }
+</style>
