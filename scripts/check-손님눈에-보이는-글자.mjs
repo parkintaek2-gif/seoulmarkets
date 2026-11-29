@@ -116,7 +116,7 @@ if (내가실행됐다) {
   try {
     /* 🔴 쿠키 없는 새 맥락 — 로그인한 눈으로 재면 손님이 보는 화면이 아니다 */
     맥락 = await b.createBrowserContext();
-    const p = await 맥락.newPage();
+    const p = await 맥락.newPage(); await p.evaluateOnNewDocument(() => { try { localStorage.setItem('noga', '1'); } catch (e) {} });
     await p.setViewport({ width: 1280, height: 900 });
     for (const u of 것들) {
       try {
