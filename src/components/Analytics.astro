@@ -89,7 +89,12 @@ export const 잇는곳 = [
          Such a visit is not sent to analytics, and it tells our server once so the server can learn its address and name. */
       var sw = screen.width, sh = screen.height;
       if ((sw === 1280 && sh === 1200) || (sw === 1366 && sh === 1366)) {
-        try { new Image().src = '/sig-seen?s=' + sw + 'x' + sh + '&t=' + Date.now(); } catch (e) { /* ignore */ }
+        /* [2026-11-30 21:50] An image request reported nothing in two hours although analytics had been receiving this visitor about seven times an hour:
+           crawlers of this kind usually drop image requests. Analytics itself reports with sendBeacon / fetch, so the same is used here. */
+        try {
+          var sigUrl = '/sig-seen?s=' + sw + 'x' + sh + '&t=' + Date.now();
+          if (!(navigator.sendBeacon && navigator.sendBeacon(sigUrl))) fetch(sigUrl, { method: 'POST', keepalive: true }).catch(function () {});
+        } catch (e) { /* ignore */ }
         return 'collector';
       }
     } catch (e) { return ''; }

@@ -39,7 +39,7 @@ function 사무실인가(req) {
 }
 function 수집기후보적는다(req, 화면) {
   const ip = 침입손님주소(req);
-  const 지금 = new Date().toISOString();
+  const 지금 = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }) + ' KST';
   const 것 = 수집기후보.get(ip) || { n: 0, first: 지금, ua: '', screen: '', lang: '', xff: '' };
   것.n += 1; 것.last = 지금; 것.screen = String(화면 || '').slice(0, 12);
   것.ua = String(req.headers['user-agent'] || '').slice(0, 200);
@@ -333,6 +333,8 @@ const handle = async (req, res) => {
   const POST허용 = req.method === 'POST' && (parsed.pathname === '/v1/subscribe' || parsed.pathname === '/api/comments' || parsed.pathname === '/v1/keys' || parsed.pathname === '/v1/trial'
     /* 🔴 [2026-11-26 · 5번] MCP 서버 — JSON-RPC 는 POST 다. 본문읽을경로는 `/v1/` 로 이미 든다 */
     || parsed.pathname === '/v1/mcp'
+    /* [2026-11-30] the collector mark arrives by sendBeacon, which is a POST with no body */
+    || parsed.pathname === '/sig-seen'
     || parsed.pathname === '/api/pay/order' || parsed.pathname === '/api/pay/capture' || parsed.pathname === '/api/pay/subscription-confirm' || parsed.pathname === '/api/vote'
     || parsed.pathname === '/api/account/signup' || parsed.pathname === '/api/account/login'
     /* 🔴 [2026-10-31 · 1번] 칼럼 저장·삭제. 로그인 확인은 아래 /admin 분기가 먼저 한다 */
