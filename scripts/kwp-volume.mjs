@@ -14,7 +14,7 @@ const clickText = async (re, sel = 'div, span, button, material-button') => {
   if (!pt) return null; await p.mouse.click(pt.x, pt.y); return pt.t;
 };
 try {
-  await p.setViewport({ width: 1500, height: 1000 });
+  await p.setViewport({ width: 1500, height: Number(process.env.KWP_H || 1000) });
   await p.goto('https://ads.google.com/aw/keywordplanner/home?ocid=1352499482&euid=805995545&__u=2221442705&uscid=1352499482&__c=2498070218&authuser=' + au + '&sf=kp&enableAllBrowsers=1', { waitUntil: 'domcontentloaded', timeout: 60000 }); await wait(12000);
   console.log('card: ' + await clickText(/^검색량 및 예상 실적 조회하기$/)); await wait(4000);
   const ta = await p.$('textarea');
