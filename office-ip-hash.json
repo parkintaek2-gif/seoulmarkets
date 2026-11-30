@@ -1,0 +1,6 @@
+{
+  "note": "SHA-256 of \"klm-office:\" + public IPv4 of the office PCs. server.js serves a no-op /ga.js to these addresses.",
+  "sha256": [
+    "d4bb60d9d0a472118e5eaa815010f60553f3b956fec76dbcfdf83a17a62b1a4b"
+  ]
+}

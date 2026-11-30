@@ -29,6 +29,14 @@ import { 끊나 as 침입을끊나, 끝났다 as 침입끝났다, 손님주소 a
    Kept in memory only (lost on restart, at most 2,000 addresses), shown only inside the admin login at /admin/collector.
    This list is for learning who the collector is before anything is cut: its address ranges decide the block, not this list. */
 const 수집기후보 = new Map();
+/* The list can also be read from the office without the admin password: the caller's address is matched by hash
+   against office-ip-hash.json (SHA-256 only, same file as in the klifemap repo). Anyone else gets 404. */
+import { createHash as 사무실해시만든다 } from 'node:crypto';
+import { readFileSync as 사무실파일읽는다 } from 'node:fs';
+const 사무실주소해시 = (() => { try { return new Set(JSON.parse(사무실파일읽는다(new URL('./office-ip-hash.json', import.meta.url), 'utf8')).sha256 || []); } catch (e) { return new Set(); } })();
+function 사무실인가(req) {
+  try { return 사무실주소해시.has(사무실해시만든다('sha256').update('klm-office:' + String(침입손님주소(req)).replace(/^::ffff:/, '')).digest('hex')); } catch (e) { return false; }
+}
 function 수집기후보적는다(req, 화면) {
   const ip = 침입손님주소(req);
   const 지금 = new Date().toISOString();
@@ -1105,6 +1113,12 @@ const handle = async (req, res) => {
    *     우리 서버가 이미 세니(traffic.mjs) 스스로 읽는다.
    * ⛔ 분포는 안 낸다(그건 /admin/traffic, 인증 안쪽). 여기는 사람/봇 «수»와 봇 종류뿐 —
    *    개인 식별값은 traffic.mjs 가 애초에 안 모은다(사람 쪽은 UA·IP 안 남김). */
+  if (pathname === '/sig-list' && 사무실인가(req)) {
+    const 줄 = [...수집기후보.entries()].map(([ip, v]) => ({ ip, ...v })).sort((x, y) => y.n - x.n);
+    res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+    res.end(JSON.stringify({ addresses: 줄.length, hits: 줄.reduce((t, x) => t + x.n, 0), rows: 줄.slice(0, 500) }, null, 1));
+    return;
+  }
   if (pathname === '/sig-seen') {
     try { 수집기후보적는다(req, parsed.searchParams ? parsed.searchParams.get('s') : ''); } catch (e) { /* never break a page over this */ }
     res.writeHead(204, { ...BASE_HEADERS, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
