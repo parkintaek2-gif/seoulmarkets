@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ga4-real-visitors.mjs — daily users per site with the Singapore collector traffic removed (boss 2026-11-30: report real visitors).
-// "real" here = GA4 totalUsers whose country is not Singapore. Today is left out (partial day). Prints the last N full days, weekly means, and 28-day sources.
+// "real" here = GA4 totalUsers whose country is not Singapore, minus users with our own check-browser signature (boss 2026-11-30). Today is left out (partial day). Prints the last N full days, weekly means, and 28-day sources.
 // usage: node scripts/ga4-real-visitors.mjs [days, default 56]
 import fs from 'node:fs';
 import { 토큰받기 } from './ga4-report.mjs';
@@ -18,10 +18,14 @@ const run = async (dimensions, start, filter) => {
   return (j.rows || []).map((x) => [...x.dimensionValues.map((d) => d.value), Number(x.metricValues[0].value)]);
 };
 const fold = (rows) => { const m = new Map(); for (const [date, host, u] of rows) { const s = sites[host]; if (!s) continue; const k = s + ' ' + date; m.set(k, (m.get(k) || 0) + u); } return m; };
-const all = fold(await run(['date', 'hostName'], days)), real = fold(await run(['date', 'hostName'], days, notSG));
+// our own check browser (Chrome 9222 on the office PC): desktop Chrome, 1366x768, South Korea, no referrer. Each check opens a fresh browser context, so GA4 counts every run as a new user.
+const eq = (fieldName, value) => ({ filter: { fieldName, stringFilter: { value } } });
+const ownCheck = { andGroup: { expressions: [eq('country', 'South Korea'), eq('browser', 'Chrome'), eq('screenResolution', '1366x768'), eq('deviceCategory', 'desktop'), { orGroup: { expressions: [eq('sessionSource', '(direct)'), eq('sessionSource', '(not set)')] } }] } };
+const all = fold(await run(['date', 'hostName'], days)), noSG = fold(await run(['date', 'hostName'], days, notSG)), own = fold(await run(['date', 'hostName'], days, ownCheck));
+const real = new Map([...noSG.entries()].map(([k, v]) => [k, Math.max(0, v - (own.get(k) || 0))]));
 const dates = [...new Set([...all.keys()].map((k) => k.split(' ')[1]))].sort();
 for (const s of ['KLifeMap', 'SeoulMarkets', '100yearmap']) {
-  console.log('\n' + s + ' — week ending | all users/day | real users/day (Singapore removed)');
+  console.log('\n' + s + ' — week ending | all users/day | real users/day (Singapore collector and our own check browser removed)');
   for (let i = dates.length; i >= 7; i -= 7) {
     const w = dates.slice(i - 7, i); const a = w.reduce((t, d) => t + (all.get(s + ' ' + d) || 0), 0) / 7, r = w.reduce((t, d) => t + (real.get(s + ' ' + d) || 0), 0) / 7;
     console.log('  ' + w[6] + ' | ' + a.toFixed(1) + ' | ' + r.toFixed(1));
