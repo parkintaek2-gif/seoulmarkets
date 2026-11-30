@@ -220,7 +220,7 @@ console.log('  ' + '─'.repeat(62));
 /** 순방문자 칸 한 줄 — 못 쟀으면 0 이 아니라 「못 쟀음」 */
 function 순칸(주소들) {
   if (!GA4표) return { 글: '못 쟀음'.padStart(11), 몫: '  —  ', 수: null };
-  const 값 = 주소들.map((d) => GA4표.get(d.replace(/^www\./, ''))).filter(Boolean);
+  const 값 = [...new Set(주소들.map((d) => d.replace('www.', '')))].map((d) => GA4표.get(d)).filter(Boolean); // 2026-11-30: the list holds both the bare host and its www form, so one site was added twice (420 for a true 210)
   if (!값.length) return { 글: '0'.padStart(11), 몫: '  0% ', 수: 0 };
   const 평 = 값.reduce((a, b) => a + b.평균, 0);
   /* 🔴 [2026-11-15] «수»를 함께 돌려준다 — 전체 줄이 글자에서 숫자를 되뽑다 틀렸다(400.4 대 728.1) */
