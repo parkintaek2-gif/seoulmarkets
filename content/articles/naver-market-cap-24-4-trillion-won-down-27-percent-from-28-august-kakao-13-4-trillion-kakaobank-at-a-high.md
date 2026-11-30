@@ -17,10 +17,15 @@ crossChecks:
   - "Rank by market value among all 2,879 KOSPI and KOSDAQ listings on 26 November (27 August in brackets): Naver 22nd (23rd), Kakao 46th (52nd), Kakao Bank 57th (69th), Kakao Pay 99th (96th). The four together were 1.15% of KOSPI value on 27 August and 1.36% on 26 November."
   - "Single-day extremes in the window: Naver +8.26% on 5 November and -7.18% on 23 November; Kakao +10.65% on 5 November and -6.61% on 23 November; Kakao Pay -11.48% on 16 September. On 26 November Naver rose 0.75%, Kakao fell 2.58%, Kakao Bank rose 0.45% and Kakao Pay fell 7.73%."
   - "Sessions with a rise out of 62: Naver 26, Kakao 23, Kakao Bank 25, Kakao Pay 25."
+  - "Month by month, change in market value (Naver, Kakao, Kakao Bank, Kakao Pay): 27 Aug to 30 Sep -10.5%, -6.8%, -7.9%, -15.0%; 30 Sep to 30 Oct -11.0%, -12.2%, +0.2%, -15.1%; 30 Oct to 26 Nov -7.0%, +2.5%, +10.9%, -4.7%. KOSPI total -1.1%, -16.1%, -18.4%."
+  - "Standard deviation of 61 daily closing-price changes (%): Naver 2.53, Kakao 2.36, Kakao Bank 1.68, Kakao Pay 3.12. Deepest fall in market value from a running peak: Naver -32.0% (28 Aug to 23 Nov); Kakao -21.8% (28 Aug to 3 Nov); Kakao Bank -12.7% (7 Sep to 3 Nov); Kakao Pay -34.8% (10 Sep to 4 Nov)."
+  - "Average daily trading value, first 31 sessions (27 Aug to 14 Oct) and last 31 (15 Oct to 26 Nov), billion won: Naver 130 and 147; Kakao 49 and 49; Kakao Bank 16 and 13; Kakao Pay 12 and 5. Combined: 207 and 214."
+  - "Combined value 27 Aug to 15 Oct -17.0% (KOSPI -19.7%); 15 Oct to 26 Nov -3.2% (KOSPI -15.7%)."
 excluded:
   - "Naver Webtoon, Kakao Games (KOSDAQ) and other group companies, and any group-level total. Only the four KOSPI listings named were measured."
   - "US-dollar values. The files are in won and we do not convert."
   - "The reasons for any move, earnings and foreign or institutional trading. The files hold prices and share counts only."
+  - "Reasons for the stretch-by-stretch differences. The month cut-offs (30 September, 30 October) and the split between halves (15 Oct) are our choices, and other cut-offs would give other splits."
 draft: false
 ---
 
@@ -45,6 +50,43 @@ The KOSPI as a whole lost 32.30% of its value over the same dates, so three of t
 Naver rose 8.26% and Kakao 10.65% on 5 November. On 23 November Naver fell 7.18% and Kakao 6.61%. Kakao Pay's worst day was 16 September at -11.48%, and on 26 November it fell another 7.73% while Naver rose 0.75%.
 
 Naver closed higher on 26 of 62 sessions, Kakao on 23, Kakao Bank on 25 and Kakao Pay on 25.
+
+## Month by month
+
+The same 62 sessions cut into three stretches, using market value. The KOSPI column is the total value of every KOSPI listing.
+
+| Change in value | Naver | Kakao | Kakao Bank | Kakao Pay | KOSPI |
+|---|---:|---:|---:|---:|---:|
+| 27 Aug to 30 Sep | -10.5% | -6.8% | -7.9% | -15.0% | -1.1% |
+| 30 Sep to 30 Oct | -11.0% | -12.2% | +0.2% | -15.1% | -16.1% |
+| 30 Oct to 26 Nov | -7.0% | +2.5% | +10.9% | -4.7% | -18.4% |
+
+In the three stretches, 0, 4 and 4 of the 4 listings did better than the KOSPI total. The KOSPI moved -1.1%, -16.1% and -18.4%.
+
+## How rough the ride was
+
+| | Naver | Kakao | Kakao Bank | Kakao Pay |
+|---|---:|---:|---:|---:|
+| Spread of daily moves (standard deviation, %) | 2.53 | 2.36 | 1.68 | 3.12 |
+| Deepest fall from a running peak | -32.0% | -21.8% | -12.7% | -34.8% |
+| Peak to trough dates | 28 Aug to 23 Nov | 28 Aug to 3 Nov | 7 Sep to 3 Nov | 10 Sep to 4 Nov |
+| 26 Nov above the window low | +6.8% | +4.9% | +14.9% | +2.1% |
+| Average daily trading, first 31 sessions (billion won) | 130 | 49 | 16 | 12 |
+| Average daily trading, last 31 sessions (billion won) | 147 | 49 | 13 | 5 |
+
+The spread is the standard deviation of the 61 daily closing-price changes; a larger figure means bigger swings from day to day, not a worse or better result. The deepest fall compares market value with the highest value reached so far, so it can be larger than the fall between 27 August and 26 November.
+
+## Questions the numbers can answer
+
+**Which listing swung the most?** Kakao Pay, with a daily spread of 3.12%, against 1.68% for Kakao Bank. The deepest fall from a running peak was Kakao Pay's -34.8% (10 Sep to 4 Nov).
+
+**Did the group fall early or late?** Up to 15 Oct, the first session of the second half, the combined value moved -17.0% while the KOSPI total moved -19.7%. From 15 Oct to 26 November it moved -3.2% against -15.7% for the KOSPI.
+
+**Did trading shrink as prices fell?** Together the listings traded an average of 207 billion won a session in the first 31 sessions and 214 billion in the last 31, an increase of 3.2%. Trading value is the file's own figure; it does not say who bought or sold.
+
+## How we measured
+
+Every figure comes from the daily closing file for the 62 sessions from 27 August to 26 November 2026. Market value is closing price times listed shares as recorded that day; the KOSPI total adds up every KOSPI listing in the file. Month-end dates are the last session of each month in the file (30 September, 30 October). Moves are price or value changes only. Dividends, splits and reasons are not in the data, and a window this short can look very different if it starts a few weeks earlier or later.
 
 ## What this does not show
 

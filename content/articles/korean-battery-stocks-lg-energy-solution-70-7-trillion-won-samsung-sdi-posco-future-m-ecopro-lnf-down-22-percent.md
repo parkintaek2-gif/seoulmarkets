@@ -17,10 +17,15 @@ crossChecks:
   - "Rank among 2,879 listings (27 Aug to 26 Nov): LG Energy Solution 6th to 5th; Samsung SDI 17th to 15th; POSCO Future M 49th to 41st; Ecopro BM 63rd to 66th; Ecopro 61st to 67th; L&F 105th to 142nd."
   - "24 November: Samsung SDI +13.64%, POSCO Future M +12.92%, LG Energy Solution +7.89%. 26 November: LG Energy Solution -2.11%, Samsung SDI 0.00%, POSCO Future M -0.31%, Ecopro BM -3.80%, Ecopro -3.47%, L&F -2.37%."
   - "Worst days: LG Energy Solution -8.60% on 29 October; Samsung SDI -11.32% on 9 November; POSCO Future M -8.34% on 12 October; Ecopro BM -10.25% and Ecopro -8.49% on 12 October; L&F -12.60% on 6 November. Samsung SDI traded 211.2 billion won on 26 November, the largest of the six."
+  - "Month by month, change in market value (LG Energy Solution, Samsung SDI, POSCO Future M, Ecopro BM, Ecopro, L&F): 27 Aug to 30 Sep -3.6%, -9.5%, -2.8%, -7.5%, -12.4%, -13.6%; 30 Sep to 30 Oct +0.7%, +5.4%, -9.3%, -16.7%, -10.4%, -26.8%; 30 Oct to 26 Nov -16.0%, -23.0%, +0.7%, -1.8%, -11.4%, -19.8%. KOSPI total -1.1%, -16.1%, -18.4%."
+  - "Standard deviation of 61 daily closing-price changes (%): LG Energy Solution 3.36, Samsung SDI 5.08, POSCO Future M 5.04, Ecopro BM 5.59, Ecopro 5.06, L&F 5.79. Deepest fall in market value from a running peak: LG Energy Solution -32.5% (19 Oct to 23 Nov); Samsung SDI -33.1% (19 Oct to 23 Nov); POSCO Future M -26.2% (6 Oct to 23 Nov); Ecopro BM -35.2% (6 Oct to 9 Nov); Ecopro -36.5% (6 Oct to 9 Nov); L&F -55.1% (31 Aug to 26 Nov)."
+  - "Average daily trading value, first 31 sessions (27 Aug to 14 Oct) and last 31 (15 Oct to 26 Nov), billion won: LG Energy Solution 133 and 223; Samsung SDI 245 and 344; POSCO Future M 71 and 54; Ecopro BM 47 and 43; Ecopro 59 and 60; L&F 69 and 36. Combined: 625 and 760."
+  - "Combined value 27 Aug to 15 Oct +0.3% (KOSPI -19.7%); 15 Oct to 26 Nov -22.2% (KOSPI -15.7%)."
 excluded:
   - "SK On, Samsung SDI preferred, Ecopro Materials, Ecopro HN and other chain companies. Six listings were chosen; the list is ours, not an official sector."
   - "Electric vehicle sales, battery orders and the reasons for any move. The files hold prices and share counts."
   - "The cause of Ecopro BM's share count increase; the file records the count only."
+  - "Reasons for the stretch-by-stretch differences. The month cut-offs (30 September, 30 October) and the split between halves (15 Oct) are our choices, and other cut-offs would give other splits."
 draft: false
 ---
 
@@ -44,6 +49,43 @@ Five of the six fell by less than the KOSPI's 32.30%; only L&F fell by more. Eco
 
 The six peaked on three dates: the Ecopro pair and POSCO Future M on 6 October, LG Energy Solution and Samsung SDI on 19 October, L&F back on 31 August.
 On 24 November Samsung SDI rose **13.64%**, POSCO Future M 12.92% and LG Energy Solution 7.89%. Samsung SDI's worst day was 9 November (-11.32%). On 26 November Samsung SDI was unchanged and traded 211.2 billion won, the most of the six; the others fell between 0.31% and 3.80%.
+
+## Month by month
+
+The same 62 sessions cut into three stretches, using market value. The KOSPI column is the total value of every KOSPI listing.
+
+| Change in value | LG Energy Solution | Samsung SDI | POSCO Future M | Ecopro BM | Ecopro | L&F | KOSPI |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 27 Aug to 30 Sep | -3.6% | -9.5% | -2.8% | -7.5% | -12.4% | -13.6% | -1.1% |
+| 30 Sep to 30 Oct | +0.7% | +5.4% | -9.3% | -16.7% | -10.4% | -26.8% | -16.1% |
+| 30 Oct to 26 Nov | -16.0% | -23.0% | +0.7% | -1.8% | -11.4% | -19.8% | -18.4% |
+
+In the three stretches, 0, 4 and 4 of the 6 listings did better than the KOSPI total. The KOSPI moved -1.1%, -16.1% and -18.4%.
+
+## How rough the ride was
+
+| | LG Energy Solution | Samsung SDI | POSCO Future M | Ecopro BM | Ecopro | L&F |
+|---|---:|---:|---:|---:|---:|---:|
+| Spread of daily moves (standard deviation, %) | 3.36 | 5.08 | 5.04 | 5.59 | 5.06 | 5.79 |
+| Deepest fall from a running peak | -32.5% | -33.1% | -26.2% | -35.2% | -36.5% | -55.1% |
+| Peak to trough dates | 19 Oct to 23 Nov | 19 Oct to 23 Nov | 6 Oct to 23 Nov | 6 Oct to 9 Nov | 6 Oct to 9 Nov | 31 Aug to 26 Nov |
+| 26 Nov above the window low | +3.6% | +5.6% | +8.2% | +6.9% | +5.6% | +0.0% |
+| Average daily trading, first 31 sessions (billion won) | 133 | 245 | 71 | 47 | 59 | 69 |
+| Average daily trading, last 31 sessions (billion won) | 223 | 344 | 54 | 43 | 60 | 36 |
+
+The spread is the standard deviation of the 61 daily closing-price changes; a larger figure means bigger swings from day to day, not a worse or better result. The deepest fall compares market value with the highest value reached so far, so it can be larger than the fall between 27 August and 26 November.
+
+## Questions the numbers can answer
+
+**Which listing swung the most?** L&F, with a daily spread of 5.79%, against 3.36% for LG Energy Solution. The deepest fall from a running peak was L&F's -55.1% (31 Aug to 26 Nov).
+
+**Did the group fall early or late?** Up to 15 Oct, the first session of the second half, the combined value moved +0.3% while the KOSPI total moved -19.7%. From 15 Oct to 26 November it moved -22.2% against -15.7% for the KOSPI.
+
+**Did trading shrink as prices fell?** Together the listings traded an average of 625 billion won a session in the first 31 sessions and 760 billion in the last 31, an increase of 21.6%. Trading value is the file's own figure; it does not say who bought or sold.
+
+## How we measured
+
+Every figure comes from the daily closing file for the 62 sessions from 27 August to 26 November 2026. Market value is closing price times listed shares as recorded that day; the KOSPI total adds up every KOSPI listing in the file. Month-end dates are the last session of each month in the file (30 September, 30 October). Moves are price or value changes only. Dividends, splits and reasons are not in the data, and a window this short can look very different if it starts a few weeks earlier or later.
 
 ## What this does not show
 

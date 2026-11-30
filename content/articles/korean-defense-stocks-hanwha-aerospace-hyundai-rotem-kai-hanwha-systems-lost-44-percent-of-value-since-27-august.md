@@ -17,10 +17,15 @@ crossChecks:
   - "Share of KOSPI value: the four were 1.80% on 27 August and 1.49% on 26 November. Rank among 2,879 listings (27 Aug to 26 Nov): Hanwha Aerospace 12th to 16th; Hyundai Rotem 55th to 83rd; KAI 60th to 59th; Hanwha Systems 56th to 62nd."
   - "Worst single day for three of them was 20 October: Hanwha Aerospace -11.71%, Hyundai Rotem -13.70%, Hanwha Systems -13.90%. KAI's worst was -7.27% on 23 November. Best days: Hanwha Aerospace +9.22% on 24 November, Hyundai Rotem +5.56% on 16 October, KAI +11.82% on 4 November, Hanwha Systems +12.65% on 17 September."
   - "26 November: Hanwha Aerospace -0.95%, Hyundai Rotem -1.53%, KAI +0.82%, Hanwha Systems +3.81%. Sessions with a rise out of 62: 24, 22, 25, 25."
+  - "Month by month, change in market value (Hanwha Aerospace, Hyundai Rotem, KAI, Hanwha Systems): 27 Aug to 30 Sep -12.4%, -19.5%, -8.3%, -3.7%; 30 Sep to 30 Oct -30.9%, -31.5%, -22.5%, -19.3%; 30 Oct to 26 Nov -9.9%, -24.1%, +1.1%, -18.9%. KOSPI total -1.1%, -16.1%, -18.4%."
+  - "Standard deviation of 61 daily closing-price changes (%): Hanwha Aerospace 3.82, Hyundai Rotem 3.49, KAI 3.65, Hanwha Systems 5.14. Deepest fall in market value from a running peak: Hanwha Aerospace -50.3% (28 Aug to 23 Nov); Hyundai Rotem -59.0% (28 Aug to 23 Nov); KAI -32.3% (27 Aug to 23 Nov); Hanwha Systems -46.4% (2 Oct to 23 Nov)."
+  - "Average daily trading value, first 31 sessions (27 Aug to 14 Oct) and last 31 (15 Oct to 26 Nov), billion won: Hanwha Aerospace 145 and 124; Hyundai Rotem 42 and 36; KAI 39 and 33; Hanwha Systems 50 and 48. Combined: 275 and 240."
+  - "Combined value 27 Aug to 15 Oct -24.9% (KOSPI -19.7%); 15 Oct to 26 Nov -25.2% (KOSPI -15.7%)."
 excluded:
   - "LIG Nex1 and other defense suppliers. The 26 November stock file has no listing under the Korean name of LIG Nex1 (only LIG Acuver and LIG Defense & Aerospace), so we did not guess which is meant."
   - "Orders, contracts, exports and the reasons for the moves. The files hold prices and share counts."
   - "A definition of 'defense stock'. The four are the ones we chose, not an official sector."
+  - "Reasons for the stretch-by-stretch differences. The month cut-offs (30 September, 30 October) and the split between halves (15 Oct) are our choices, and other cut-offs would give other splits."
 draft: false
 ---
 
@@ -44,6 +49,43 @@ Only KAI fell by less than the KOSPI's 32.30%; the other three fell by more. Hyu
 Three of the four had their worst day of the window on **20 October**: Hanwha Aerospace -11.71%, Hyundai Rotem -13.70% and Hanwha Systems -13.90%. KAI's worst was 23 November (-7.27%). The best days were scattered: Hanwha Systems +12.65% on 17 September, KAI +11.82% on 4 November, Hanwha Aerospace +9.22% on 24 November.
 
 Each closed higher on 22 to 25 of 62 sessions, fewer than half. On 26 November the group was mixed: Hanwha Systems +3.81% and KAI +0.82% against Hanwha Aerospace -0.95% and Hyundai Rotem -1.53%.
+
+## Month by month
+
+The same 62 sessions cut into three stretches, using market value. The KOSPI column is the total value of every KOSPI listing.
+
+| Change in value | Hanwha Aerospace | Hyundai Rotem | KAI | Hanwha Systems | KOSPI |
+|---|---:|---:|---:|---:|---:|
+| 27 Aug to 30 Sep | -12.4% | -19.5% | -8.3% | -3.7% | -1.1% |
+| 30 Sep to 30 Oct | -30.9% | -31.5% | -22.5% | -19.3% | -16.1% |
+| 30 Oct to 26 Nov | -9.9% | -24.1% | +1.1% | -18.9% | -18.4% |
+
+In the three stretches, 0, 0 and 2 of the 4 listings did better than the KOSPI total. The KOSPI moved -1.1%, -16.1% and -18.4%.
+
+## How rough the ride was
+
+| | Hanwha Aerospace | Hyundai Rotem | KAI | Hanwha Systems |
+|---|---:|---:|---:|---:|
+| Spread of daily moves (standard deviation, %) | 3.82 | 3.49 | 3.65 | 5.14 |
+| Deepest fall from a running peak | -50.3% | -59.0% | -32.3% | -46.4% |
+| Peak to trough dates | 28 Aug to 23 Nov | 28 Aug to 23 Nov | 27 Aug to 23 Nov | 2 Oct to 23 Nov |
+| 26 Nov above the window low | +9.0% | +1.8% | +6.2% | +10.5% |
+| Average daily trading, first 31 sessions (billion won) | 145 | 42 | 39 | 50 |
+| Average daily trading, last 31 sessions (billion won) | 124 | 36 | 33 | 48 |
+
+The spread is the standard deviation of the 61 daily closing-price changes; a larger figure means bigger swings from day to day, not a worse or better result. The deepest fall compares market value with the highest value reached so far, so it can be larger than the fall between 27 August and 26 November.
+
+## Questions the numbers can answer
+
+**Which listing swung the most?** Hanwha Systems, with a daily spread of 5.14%, against 3.49% for Hyundai Rotem. The deepest fall from a running peak was Hyundai Rotem's -59.0% (28 Aug to 23 Nov).
+
+**Did the group fall early or late?** Up to 15 Oct, the first session of the second half, the combined value moved -24.9% while the KOSPI total moved -19.7%. From 15 Oct to 26 November it moved -25.2% against -15.7% for the KOSPI.
+
+**Did trading shrink as prices fell?** Together the listings traded an average of 275 billion won a session in the first 31 sessions and 240 billion in the last 31, a decrease of 12.6%. Trading value is the file's own figure; it does not say who bought or sold.
+
+## How we measured
+
+Every figure comes from the daily closing file for the 62 sessions from 27 August to 26 November 2026. Market value is closing price times listed shares as recorded that day; the KOSPI total adds up every KOSPI listing in the file. Month-end dates are the last session of each month in the file (30 September, 30 October). Moves are price or value changes only. Dividends, splits and reasons are not in the data, and a window this short can look very different if it starts a few weeks earlier or later.
 
 ## What this does not show
 

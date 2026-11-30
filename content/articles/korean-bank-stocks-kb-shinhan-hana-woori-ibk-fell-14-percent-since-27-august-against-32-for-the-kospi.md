@@ -18,10 +18,15 @@ crossChecks:
   - "Rank among 2,879 listings (27 Aug to 26 Nov): KB 11th to 9th; Shinhan 14th to 13th; Hana 21st to 17th; Woori 32nd to 23rd; IBK 50th to 39th."
   - "Worst day for KB, Hana and IBK was 23 November (-5.71%, -5.33%, -4.34%); Shinhan's was 14 October (-4.71%) and Woori's 1 October (-4.73%). Best day for KB, Hana and IBK was 24 November (+5.36%, +4.94%, +3.77%). 26 November: KB -1.89%, Shinhan -0.47%, Hana -1.41%, Woori -0.64%, IBK -0.80%. KB traded 186.7 billion won on 26 November."
   - "Sessions with a rise out of 62: KB 26, Shinhan 24, Hana 31, Woori 25, IBK 25."
+  - "Month by month, change in market value (KB, Shinhan, Hana, Woori, IBK): 27 Aug to 30 Sep +0.4%, -2.5%, -3.9%, +7.2%, -1.5%; 30 Sep to 30 Oct -7.9%, -15.6%, -7.3%, -11.7%, -4.1%; 30 Oct to 26 Nov -6.6%, -6.8%, -1.8%, +1.3%, -3.9%. KOSPI total -1.1%, -16.1%, -18.4%."
+  - "Standard deviation of 61 daily closing-price changes (%): KB 2.30, Shinhan 2.24, Hana 2.14, Woori 2.18, IBK 1.40. Deepest fall in market value from a running peak: KB -20.9% (14 Sep to 23 Nov); Shinhan -29.2% (14 Sep to 23 Nov); Hana -20.4% (3 Sep to 26 Oct); Woori -21.7% (14 Sep to 27 Oct); IBK -13.6% (3 Sep to 23 Nov)."
+  - "Average daily trading value, first 31 sessions (27 Aug to 14 Oct) and last 31 (15 Oct to 26 Nov), billion won: KB 181 and 140; Shinhan 119 and 86; Hana 99 and 77; Woori 124 and 56; IBK 17 and 14. Combined: 539 and 373."
+  - "Combined value 27 Aug to 15 Oct -8.5% (KOSPI -19.7%); 15 Oct to 26 Nov -6.4% (KOSPI -15.7%)."
 excluded:
   - "Other banks and financial holding companies (Industrial Bank is included; Busan, Daegu, Jeonbuk, Kwangju and Jeju banks are not), and insurers and brokers."
   - "Dividends, buybacks and the reason a share count changed. The file records the count only; dividends are not in price data, so price changes are not total returns."
   - "Net interest margins, earnings and policy rates."
+  - "Reasons for the stretch-by-stretch differences. The month cut-offs (30 September, 30 October) and the split between halves (15 Oct) are our choices, and other cut-offs would give other splits."
 draft: false
 ---
 
@@ -43,6 +48,43 @@ Every bank fell by less than the KOSPI. Woori, the smallest decline, moved from 
 ## Days
 
 KB, Hana and IBK all had their worst day on 23 November (-5.71%, -5.33%, -4.34%) and their best the next day, 24 November (+5.36%, +4.94%, +3.77%). Hana closed higher on 31 of 62 sessions, the most of the five. On 26 November all five fell, by 0.47% to 1.89%, and KB traded 186.7 billion won.
+
+## Month by month
+
+The same 62 sessions cut into three stretches, using market value. The KOSPI column is the total value of every KOSPI listing.
+
+| Change in value | KB | Shinhan | Hana | Woori | IBK | KOSPI |
+|---|---:|---:|---:|---:|---:|---:|
+| 27 Aug to 30 Sep | +0.4% | -2.5% | -3.9% | +7.2% | -1.5% | -1.1% |
+| 30 Sep to 30 Oct | -7.9% | -15.6% | -7.3% | -11.7% | -4.1% | -16.1% |
+| 30 Oct to 26 Nov | -6.6% | -6.8% | -1.8% | +1.3% | -3.9% | -18.4% |
+
+In the three stretches, 2, 5 and 5 of the 5 listings did better than the KOSPI total. The KOSPI moved -1.1%, -16.1% and -18.4%.
+
+## How rough the ride was
+
+| | KB | Shinhan | Hana | Woori | IBK |
+|---|---:|---:|---:|---:|---:|
+| Spread of daily moves (standard deviation, %) | 2.30 | 2.24 | 2.14 | 2.18 | 1.40 |
+| Deepest fall from a running peak | -20.9% | -29.2% | -20.4% | -21.7% | -13.6% |
+| Peak to trough dates | 14 Sep to 23 Nov | 14 Sep to 23 Nov | 3 Sep to 26 Oct | 14 Sep to 27 Oct | 3 Sep to 23 Nov |
+| 26 Nov above the window low | +1.1% | +2.9% | +5.3% | +8.1% | +1.9% |
+| Average daily trading, first 31 sessions (billion won) | 181 | 119 | 99 | 124 | 17 |
+| Average daily trading, last 31 sessions (billion won) | 140 | 86 | 77 | 56 | 14 |
+
+The spread is the standard deviation of the 61 daily closing-price changes; a larger figure means bigger swings from day to day, not a worse or better result. The deepest fall compares market value with the highest value reached so far, so it can be larger than the fall between 27 August and 26 November.
+
+## Questions the numbers can answer
+
+**Which listing swung the most?** KB, with a daily spread of 2.30%, against 1.40% for IBK. The deepest fall from a running peak was Shinhan's -29.2% (14 Sep to 23 Nov).
+
+**Did the group fall early or late?** Up to 15 Oct, the first session of the second half, the combined value moved -8.5% while the KOSPI total moved -19.7%. From 15 Oct to 26 November it moved -6.4% against -15.7% for the KOSPI.
+
+**Did trading shrink as prices fell?** Together the listings traded an average of 539 billion won a session in the first 31 sessions and 373 billion in the last 31, a decrease of 30.8%. Trading value is the file's own figure; it does not say who bought or sold.
+
+## How we measured
+
+Every figure comes from the daily closing file for the 62 sessions from 27 August to 26 November 2026. Market value is closing price times listed shares as recorded that day; the KOSPI total adds up every KOSPI listing in the file. Month-end dates are the last session of each month in the file (30 September, 30 October). Moves are price or value changes only. Dividends, splits and reasons are not in the data, and a window this short can look very different if it starts a few weeks earlier or later.
 
 ## What this does not show
 
