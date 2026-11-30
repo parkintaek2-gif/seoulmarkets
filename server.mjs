@@ -1115,6 +1115,16 @@ const handle = async (req, res) => {
    *     우리 서버가 이미 세니(traffic.mjs) 스스로 읽는다.
    * ⛔ 분포는 안 낸다(그건 /admin/traffic, 인증 안쪽). 여기는 사람/봇 «수»와 봇 종류뿐 —
    *    개인 식별값은 traffic.mjs 가 애초에 안 모은다(사람 쪽은 UA·IP 안 남김). */
+  /* [2026-11-30] The same per-site, per-browser-name tally the admin page shows (/admin/visitors?json=1), readable from the office address.
+     Nothing new is collected for this: it only opens a view of what 방문자집계 already keeps (no addresses in it). */
+  if (pathname === '/sig-visitors' && 사무실인가(req)) {
+    const 날짜 = (parsed.searchParams.get('date') || '').match(/^d{4}-d{2}-d{2}$/) ? parsed.searchParams.get('date') : 방문.오늘();
+    let 표 = {};
+    try { 표 = 날짜 === 방문.오늘() ? 방문.집계(날짜) : ((await 방문.지난날집계(날짜)) ?? {}); } catch (e) { 표 = { error: String(e?.message ?? e) }; }
+    res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+    res.end(JSON.stringify({ 날짜, 사이트: 표 }, null, 1));
+    return;
+  }
   if (pathname === '/sig-list' && 사무실인가(req)) {
     const 줄 = [...수집기후보.entries()].map(([ip, v]) => ({ ip, ...v })).sort((x, y) => y.n - x.n);
     res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
