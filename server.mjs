@@ -24,7 +24,23 @@ import { 던지기 as 투표던지기, 집계 as 투표집계 } from './src/lib/
 import { 경로후보 } from './src/lib/url-path.mjs';
 import { 센다, flush할때되면, 유입표, 현황 as 유입현황, 우리점검머리글 } from './src/lib/traffic.mjs';
 import { 못닿는주소인가 } from './src/lib/mail-guard.mjs';
-import { 끊나 as 침입을끊나, 끝났다 as 침입끝났다 } from './src/lib/침입막기.mjs';
+import { 끊나 as 침입을끊나, 끝났다 as 침입끝났다, 손님주소 as 침입손님주소 } from './src/lib/침입막기.mjs';
+/* [2026-11-30 boss: block the Singapore collector] Visits whose screen matches the collector's (see Analytics.astro) report here.
+   Kept in memory only (lost on restart, at most 2,000 addresses), shown only inside the admin login at /admin/collector.
+   This list is for learning who the collector is before anything is cut: its address ranges decide the block, not this list. */
+const 수집기후보 = new Map();
+function 수집기후보적는다(req, 화면) {
+  const ip = 침입손님주소(req);
+  const 지금 = new Date().toISOString();
+  const 것 = 수집기후보.get(ip) || { n: 0, first: 지금, ua: '', screen: '', lang: '', xff: '' };
+  것.n += 1; 것.last = 지금; 것.screen = String(화면 || '').slice(0, 12);
+  것.ua = String(req.headers['user-agent'] || '').slice(0, 200);
+  것.lang = String(req.headers['accept-language'] || '').slice(0, 40);
+  것.xff = String(req.headers['x-forwarded-for'] || '').slice(0, 120);
+  것.ref = String(req.headers['referer'] || '').slice(0, 120);
+  if (!수집기후보.has(ip) && 수집기후보.size >= 2000) return;
+  수집기후보.set(ip, 것);
+}
 /* 🔴 [2026-09-13 · 5번] 달러 결제 — 사장님: 「페이팔 결제붙여」·「이런 절차 필요없이 바로 결제」 */
 import * as 페이팔 from './src/lib/paypal.mjs';
 import * as 계정 from './src/lib/accounts.mjs';
@@ -1089,6 +1105,13 @@ const handle = async (req, res) => {
    *     우리 서버가 이미 세니(traffic.mjs) 스스로 읽는다.
    * ⛔ 분포는 안 낸다(그건 /admin/traffic, 인증 안쪽). 여기는 사람/봇 «수»와 봇 종류뿐 —
    *    개인 식별값은 traffic.mjs 가 애초에 안 모은다(사람 쪽은 UA·IP 안 남김). */
+  if (pathname === '/sig-seen') {
+    try { 수집기후보적는다(req, parsed.searchParams ? parsed.searchParams.get('s') : ''); } catch (e) { /* never break a page over this */ }
+    res.writeHead(204, { ...BASE_HEADERS, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
+    res.end();
+    return;
+  }
+
   if (pathname === '/traffic-pulse.json') {
     let 몸;
     try {
@@ -1224,6 +1247,12 @@ ${줄 ? `<table><thead><tr><th>사이트</th><th class="n">방문자</th><th cla
     /* /admin/traffic — 유입 현황 (JSON).
      * ⚠ **인증 안쪽**에 둔다. 우리 유입 분포는 밖에 보일 이유가 없다.
      * 집계만 있고 개인을 식별할 값은 애초에 안 모은다(traffic.mjs). */
+    if (pathname === '/admin/collector') {
+      const 줄 = [...수집기후보.entries()].map(([ip, v]) => ({ ip, ...v })).sort((x, y) => y.n - x.n);
+      res.writeHead(200, { ...adminHeaders, 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ addresses: 줄.length, hits: 줄.reduce((t, x) => t + x.n, 0), rows: 줄.slice(0, 500) }, null, 1));
+      return;
+    }
     if (pathname === '/admin/traffic') {
       let 몸;
       try { 몸 = JSON.stringify(유입현황(), null, 1); }

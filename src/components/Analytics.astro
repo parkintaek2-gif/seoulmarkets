@@ -84,6 +84,14 @@ export const 잇는곳 = [
         return 'noga';
       }
       try { if (localStorage.getItem('noga') === '1') return 'noga'; } catch (e) { /* ignore */ }
+      /* [2026-11-30 boss: block the Singapore collector] GA4 showed 1,221 of 1,246 Singapore "users" in 7 days with a 1280x1200 screen
+         (22 more with 1366x1366): one page each, zero seconds, never returning. No monitor has these sizes.
+         Such a visit is not sent to analytics, and it tells our server once so the server can learn its address and name. */
+      var sw = screen.width, sh = screen.height;
+      if ((sw === 1280 && sh === 1200) || (sw === 1366 && sh === 1366)) {
+        try { new Image().src = '/sig-seen?s=' + sw + 'x' + sh + '&t=' + Date.now(); } catch (e) { /* ignore */ }
+        return 'collector';
+      }
     } catch (e) { return ''; }
     return '';
   }
