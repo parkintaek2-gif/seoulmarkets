@@ -1,0 +1,204 @@
+---
+/**
+ * SchoolRegionPage — 한 시·도의 초·중·고등학교 수를 시군구별로 놓는 지면 본문 (2026-12-01 · 1번)
+ *
+ * 출처  학교 수: NEIS 학교기본정보(초등 elementary.json · 중등 middle.json · 고등 pages-school.json), 주소로 시도·시군구를 가른다(school-count-area.ts 한 곳)
+ *       학생 수: 학교알리미 2024 공시 — 초등 class-size-elementary.json · 중등 class-size-middle.json · 고등 school-class-size.json(학교 코드로 이음)
+ * 글감 근거(2026-12-01 · 네이버 자동완성에 뜨는 말): 「부산 고등학교 수」「부산 중학교 수」「부산 초등학교 수」「부산 학교 수」 등, docs/근거-20261201-백년지도.md
+ * ⚠ 못 이은 학교의 학생 수는 0으로 채우지 않고 «-» 로 둔다. 곳수를 지면에 밝힌다.
+ * ⛔ 순위·좋고 나쁨·원인 추측·조언은 싣지 않는다. 학교 수는 인구와 면적이 다른 곳끼리의 숫자다.
+ */
+import HundredYear from '../layouts/HundredYear.astro';
+import HundredAgeWalk from './HundredAgeWalk.astro';
+import NextQuestionBrief from './NextQuestionBrief.astro';
+import AreaCountTables from './AreaCountTables.astro';
+import 초등공시 from '../data/100yearmap/class-size-elementary.json';
+import 중등공시 from '../data/100yearmap/class-size-middle.json';
+import {
+  초등줄, 중등줄, 고등줄, 초등링크, 중등링크, 고등링크, 수, 중앙, 시도순, 출처NEIS, 공시출처, 공시받은때,
+} from '../lib/school-count-area';
+
+export interface Props {
+  /** 자료에 적힌 시·도 이름 — 「부산광역시」 */
+  시도: string;
+  /** 검색어에 쓰는 이름 — 「부산」 */
+  이름: string;
+  /** 지면 열쇠 — HundredAgeWalk 와 같다 */
+  키: string;
+  나이?: number;
+}
+const { 시도, 이름, 키 } = Astro.props;
+
+const 초 = 초등줄.filter((r) => r.시도 === 시도);
+const 중 = 중등줄.filter((r) => r.시도 === 시도);
+const 고 = 고등줄.filter((r) => r.시도 === 시도);
+const 열쇠들 = [...new Set([...초, ...중, ...고].map((r) => r.열쇠))];
+const 구이름 = new Map<string, string>();
+for (const r of [...초, ...중, ...고]) 구이름.set(r.열쇠, r.구);
+
+const 공시줄 = (자료: any) => new Map(((자료.지역 as any[]).filter((r) => r.시도 === 시도)).map((r) => [r.열쇠 as string, r]));
+const 초공시 = 공시줄(초등공시);
+const 중공시 = 공시줄(중등공시);
+
+const 고학생 = (열쇠: string) => {
+  const xs = 고.filter((r) => r.열쇠 === 열쇠 && r.학생 != null && r.학생 > 0);
+  return xs.length ? xs.reduce((s, r) => s + (r.학생 as number), 0) : null;
+};
+
+const 행들 = 열쇠들
+  .map((열쇠) => {
+    const 구 = 구이름.get(열쇠)!;
+    const a = 초.filter((r) => r.열쇠 === 열쇠).length;
+    const b = 중.filter((r) => r.열쇠 === 열쇠).length;
+    const c = 고.filter((r) => r.열쇠 === 열쇠).length;
+    return {
+      열쇠, 시도, 구, 초: a, 중: b, 고: c, 합: a + b + c,
+      초학생: (초공시.get(열쇠)?.학생 ?? null) as number | null,
+      중학생: (중공시.get(열쇠)?.학생 ?? null) as number | null,
+      고학생: 고학생(열쇠),
+    };
+  })
+  .sort(시도순);
+
+const 전체 = 초.length + 중.length + 고.length;
+const 전국 = { 초: 초등줄.length, 중: 중등줄.length, 고: 고등줄.length };
+const 몫 = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
+const 칸 = (n: number | null) => (n == null ? '-' : `${수(n)}명`);
+const 곳 = (n: number) => `${수(n)}곳`;
+/** 이름 뒤 조사 「이/가」 — 받침이 있으면 이 */
+const 가 = (s: string) => ((s.charCodeAt(s.length - 1) - 0xac00) % 28 === 0 ? '가' : '이');
+
+const 합많은순 = [...행들].sort((a, b) => b.합 - a.합 || 시도순(a, b));
+const 맨위 = 합많은순[0];
+const 둘째 = 합많은순[1];
+const 고많은순 = [...행들].sort((a, b) => b.고 - a.고 || 시도순(a, b));
+const 고맨위 = 고많은순[0];
+const 구가운데 = 중앙(행들.map((r) => r.합))!;
+const 고없는곳 = 행들.filter((r) => r.고 === 0);
+const 중없는곳 = 행들.filter((r) => r.중 === 0);
+const 초없는곳 = 행들.filter((r) => r.초 === 0);
+
+const 초공시학교 = [...초공시.values()].reduce((s, r: any) => s + r.학교수, 0);
+const 중공시학교 = [...중공시.values()].reduce((s, r: any) => s + r.학교수, 0);
+const 고이은 = 고.filter((r) => r.학생 != null && r.학생 > 0).length;
+const 초학생합 = [...초공시.values()].reduce((s, r: any) => s + r.학생, 0);
+const 중학생합 = [...중공시.values()].reduce((s, r: any) => s + r.학생, 0);
+const 고학생합 = 고.reduce((s, r) => s + (r.학생 && r.학생 > 0 ? r.학생 : 0), 0);
+
+const TITLE = `${이름} 학교 수 — 초등학교 ${곳(초.length)}·중학교 ${곳(중.length)}·고등학교 ${곳(고.length)}, 시·군·구별 학교 수`;
+const desc = `${이름} 초·중·고등학교는 모두 ${곳(전체)}입니다(NEIS 학교기본정보, 2026). 초등학교 ${곳(초.length)}, 중학교 ${곳(중.length)}, 고등학교 ${곳(고.length)}이고, 시군구 ${수(행들.length)}곳별 표와 학생 수를 함께 실었습니다.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `${이름} 초·중·고등학교 수 — 시군구별`,
+    description: desc,
+    creator: { '@type': 'Organization', name: '백년지도' },
+    sourceOrganization: [
+      { '@type': 'Organization', name: '교육부·한국교육학술정보원(NEIS)' },
+      { '@type': 'Organization', name: 공시출처.이름 },
+    ],
+    spatialCoverage: `대한민국 ${시도} 시·군·구`,
+    variableMeasured: ['초등학교 수', '중학교 수', '고등학교 수', '학생 수'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `${이름}에 고등학교는 몇 곳인가요?`,
+        acceptedAnswer: { '@type': 'Answer', text: `NEIS 학교기본정보에서 문을 연 ${이름} 고등학교는 ${곳(고.length)}입니다. 전국 고등학교 ${곳(전국.고)}의 ${몫(고.length, 전국.고)}입니다. 시군구로는 ${고맨위.구}${가(고맨위.구)} ${곳(고맨위.고)}으로 가장 많습니다.` },
+      },
+      {
+        '@type': 'Question',
+        name: `${이름}에 중학교는 몇 곳인가요?`,
+        acceptedAnswer: { '@type': 'Answer', text: `NEIS 학교기본정보에서 문을 연 ${이름} 중학교는 ${곳(중.length)}입니다. 전국 중학교 ${곳(전국.중)}의 ${몫(중.length, 전국.중)}입니다.` },
+      },
+      {
+        '@type': 'Question',
+        name: `${이름}에 초등학교는 몇 곳인가요?`,
+        acceptedAnswer: { '@type': 'Answer', text: `NEIS 학교기본정보에서 문을 연 ${이름} 초등학교는 ${곳(초.length)}입니다. 전국 초등학교 ${곳(전국.초)}의 ${몫(초.length, 전국.초)}입니다.` },
+      },
+      {
+        '@type': 'Question',
+        name: `${이름}에서 학교가 가장 많은 시·군·구는 어디인가요?`,
+        acceptedAnswer: { '@type': 'Answer', text: `초·중·고등학교를 합치면 ${맨위.구}${가(맨위.구)} ${곳(맨위.합)}으로 가장 많고, ${둘째.구}${가(둘째.구)} ${곳(둘째.합)}으로 뒤를 잇습니다. 시군구 ${수(행들.length)}곳의 합계 가운데값은 ${곳(구가운데)}입니다.` },
+      },
+    ],
+  },
+];
+
+const 링크 = (열쇠: string) => 고등링크(열쇠) ?? 초등링크(열쇠) ?? 중등링크(열쇠);
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>{이름}에는 학교가<br class="pcbr" /> 몇 곳 있을까요</h1>
+  <p class="sub">
+    {시도}의 초등학교·중학교·고등학교를 NEIS 학교기본정보의 주소로 시군구에 나눠 셌습니다. 지금 문을 연 학교만이고, 공립과 사립을 합친 수입니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">{이름} 초·중·고등학교 — 문을 연 학교</p>
+    <p class="answer-num">{곳(전체)}</p>
+    <p class="answer-sub">초등학교 {곳(초.length)} · 중학교 {곳(중.length)} · 고등학교 {곳(고.length)} · 시군구 {수(행들.length)}곳</p>
+  </div>
+
+  <h2>전국 학교 가운데 {이름}의 몫</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>학교급</th><th>{이름}</th><th>전국</th><th>{이름}의 몫</th></tr></thead>
+      <tbody>
+        <tr><th>초등학교</th><td class="num">{곳(초.length)}</td><td class="num">{곳(전국.초)}</td><td class="num">{몫(초.length, 전국.초)}</td></tr>
+        <tr><th>중학교</th><td class="num">{곳(중.length)}</td><td class="num">{곳(전국.중)}</td><td class="num">{몫(중.length, 전국.중)}</td></tr>
+        <tr><th>고등학교</th><td class="num">{곳(고.length)}</td><td class="num">{곳(전국.고)}</td><td class="num">{몫(고.length, 전국.고)}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">몫은 학교 수끼리 나눈 값이고, 주소로 시도를 가른 학교만 셌습니다. 인구나 학생 수의 몫과는 다릅니다.</p>
+
+  <AreaCountTables
+    구제목={`${이름} 시·군·구별 학교 수와 학생 수`}
+    구설명="이름 순입니다. 학생 수는 학교알리미 2024년 공시를 이은 학교의 합이고, 이어지지 않은 칸은 모른다는 뜻으로 '-'로 두었습니다. 시군구 이름을 누르면 그 지역 한 장으로 갑니다."
+    구머리={['초등학교', '중학교', '고등학교', '합계', '초등학생', '중학생', '고등학생']}
+    구들={행들.map((r) => ({
+      시도: r.시도,
+      구: r.구,
+      링크: 링크(r.열쇠),
+      칸: [곳(r.초), 곳(r.중), 곳(r.고), 곳(r.합), 칸(r.초학생), 칸(r.중학생), 칸(r.고학생)],
+    }))}
+  />
+
+  <h2>같은 표에서 읽히는 것</h2>
+  <ul>
+    <li>학교 수를 모두 더하면 {맨위.구}{가(맨위.구)} {곳(맨위.합)}으로 가장 많고, {둘째.구}{가(둘째.구)} {곳(둘째.합)}입니다. 시군구 {수(행들.length)}곳의 합계 가운데값은 {곳(구가운데)}입니다.</li>
+    <li>고등학교가 가장 많은 시군구는 {고맨위.구} {곳(고맨위.고)}입니다.</li>
+    {고없는곳.length > 0 && <li>고등학교가 한 곳도 없는 시군구는 {수(고없는곳.length)}곳({고없는곳.map((r) => r.구).join(', ')})입니다.</li>}
+    {중없는곳.length > 0 && <li>중학교가 한 곳도 없는 시군구는 {수(중없는곳.length)}곳({중없는곳.map((r) => r.구).join(', ')})입니다.</li>}
+    {초없는곳.length > 0 && <li>초등학교가 한 곳도 없는 시군구는 {수(초없는곳.length)}곳({초없는곳.map((r) => r.구).join(', ')})입니다.</li>}
+    <li>학교알리미 공시로 계산한 학생 수는 초등학생 {수(초학생합)}명, 중학생 {수(중학생합)}명, 고등학생 {수(고학생합)}명입니다. 공시를 이은 학교만의 합이라 실제보다 작을 수 있습니다.</li>
+  </ul>
+
+  <h2>⚠ 이 표로 말할 수 없는 것</h2>
+  <ul>
+    <li>학교 수는 학교가 있는 곳 기준이고, 그 시군구의 인구·학생 수·면적은 반영하지 않았습니다. 인구와 면적이 다른 곳끼리 학교 수를 견줄 때는 이 점을 감안해야 합니다.</li>
+    <li>학생 수는 {공시출처.공시연도}년 공시 값입니다. {이름} 학교 가운데 공시를 이은 학교는 초등학교 {수(초공시학교)}곳(NEIS {수(초.length)}곳 중), 중학교 {수(중공시학교)}곳(NEIS {수(중.length)}곳 중), 고등학교 {수(고이은)}곳(NEIS {수(고.length)}곳 중)입니다. 이어 붙이지 못한 학교의 학생 수는 모르고, 0으로 채우지 않았습니다.</li>
+    <li>학생이 사는 곳이 아니라 학교가 있는 곳으로 셌습니다. 학교 수는 지금 문을 연 학교이고 학생 수는 2024년 값이라, 둘의 시점이 다릅니다.</li>
+    <li>특수학교·각종학교·방송통신고등학교 등이 이 표의 학교 수에 어떻게 들어갔는지는 NEIS 학교기본정보의 학교급 구분을 따랐을 뿐, 이 페이지에서 따로 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — {출처NEIS}, 2026년 기준 문을 연 학교, 시군구는 학교 주소로 갈랐습니다. 학생 수: {공시출처.이름} 「{공시출처.공시항목}」 {공시출처.공시연도}년 공시. 이용허락범위: {공시출처.이용허락범위}. 받은 날 {공시받은때}.
+  </p>
+
+  <p class="note">
+    <a href="/school-count-by-province">→ 시도별 초·중·고 학교 수</a><br />
+    <a href="/high-school-count-by-area">→ 전국 시군구별 고등학교 수</a><br />
+    <a href="/middle-school-count-by-area">→ 전국 시군구별 중학교 수</a><br />
+    <a href="/elementary-school-count-by-area">→ 전국 시군구별 초등학교 수</a>
+  </p>
+
+  <HundredAgeWalk 키={키} />
+  <NextQuestionBrief 모은것={`NEIS 학교기본정보를 주소로 ${이름} 시군구별로 센 초·중·고등학교 수와 학교알리미 공시 학생 수`} />
+</HundredYear>
