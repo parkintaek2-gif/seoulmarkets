@@ -1623,6 +1623,14 @@ const server = createServer((req, res) => {
     try {
       const 종류 = String(res.응답종류 ?? res.getHeader('Content-Type') ?? '');
       if (res.statusCode < 400 && 종류.startsWith('text/html')) {
+        /* [2026-12-01] Collector suspect by browser name: on 2026-11-30 the server's own tally showed 171 page requests from
+           "Windows … Chrome/153.0.0.0" and "Chrome/154.0.0.0" (current Chrome is 157), the same size as the 178 Singapore visits a day in GA4.
+           Only for these two names, and only on seoulmarkets.com, the caller's address goes into the in-memory candidate list (office view /sig-list),
+           so the owner of the address range can be looked up before anything is cut. Other visitors' addresses are still not kept. */
+        try {
+          const 이름 = String(req.headers['user-agent'] || '');
+          if (String(req.headers.host || '').split(':')[0].endsWith('seoulmarkets.com') && 이름.startsWith('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15') && (이름.endsWith('Chrome/153.0.0.0 Safari/537.36') || 이름.endsWith('Chrome/154.0.0.0 Safari/537.36'))) 수집기후보적는다(req, 'ua-' + 이름.slice(이름.indexOf('Chrome/') + 7, 이름.indexOf('Chrome/') + 10));
+        } catch { /* never break a page over this */ }
         방문.기록(req.headers.host, 방문.주소뽑기(req), req.headers['user-agent'],
           undefined, req.url);
       } else if (res.statusCode < 400
