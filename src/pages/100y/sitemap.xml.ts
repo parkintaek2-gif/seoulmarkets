@@ -464,6 +464,15 @@ export const GET: APIRoute = () => {
     { path: '/daejeon-school-count', priority: '0.7', changefreq: 'yearly' },
     { path: '/ulsan-school-count', priority: '0.7', changefreq: 'yearly' },
     { path: '/gangwon-school-count', priority: '0.7', changefreq: 'yearly' },
+    /* 2026-12-02 — 시도별 초·중·고 학교 수 지면 8장 더(네이버 자동완성 근거 확인분) */
+    { path: '/gyeongbuk-school-count', priority: '0.7', changefreq: 'yearly' },
+    { path: '/gyeongnam-school-count', priority: '0.7', changefreq: 'yearly' },
+    { path: '/chungbuk-school-count', priority: '0.7', changefreq: 'yearly' },
+    { path: '/chungnam-school-count', priority: '0.7', changefreq: 'yearly' },
+    { path: '/jeonbuk-school-count', priority: '0.7', changefreq: 'yearly' },
+    { path: '/jeonnam-school-count', priority: '0.7', changefreq: 'yearly' },
+    { path: '/gwangju-school-count', priority: '0.7', changefreq: 'yearly' },
+    { path: '/jeju-school-count', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-30 — 학생·학급·교원·특수학교·대학 수 지면 8장(네이버 자동완성 근거 확인분) */
     { path: '/elementary-students-by-area', priority: '0.7', changefreq: 'yearly' },
     { path: '/middle-students-by-area', priority: '0.7', changefreq: 'yearly' },
