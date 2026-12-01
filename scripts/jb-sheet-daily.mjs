@@ -208,7 +208,7 @@ const 짬 = 짜임(전표);
 if (짬.탈) { 기록.탈.push(짬.탈); 끝낸다(1); }
 const 머리 = await 머리글읽는다(짬.이름표칸);
 if (머리.탈) { 기록.탈.push(머리.탈); 끝낸다(1); }
-const 달만 = Number((process.argv.find((a) => a.startsWith('--달=')) || '').slice(4)) || 0;   // --달=12: only that month's columns (boss 2026-12-01 "12월 것만 해")
+const 달만 = Number((process.argv.find((a) => a.startsWith('--달=')) || '').slice(4)) || (전날.getMonth() + 1);   // --달=12: only that month's columns (boss 2026-12-01 "12월 것만 해")
 const 달열 = 머리.열.filter((x) => x.달 && (x.갈래 === '전체' || x.갈래 === '보도자료') && (!달만 || x.달 === 달만));
 const 해 = 전날.getFullYear();
 const 기간들 = {};
