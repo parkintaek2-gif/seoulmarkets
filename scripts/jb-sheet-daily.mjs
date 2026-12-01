@@ -37,7 +37,7 @@ import { countUnapproved } from './jb-unapproved-count.mjs';
 
 const 시트id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA';
 const 시트gid = '1747466165';
-const 시트이름 = '11월~ 기사량';
+const 시트이름 = '12월~ 기사량';   // 2026-12-01 boss: new tab for December onward (same gid as before; the old tab was copied to '11월~ 기사량')
 const 곳간 = 'docs/자국/중부매일-시트-일일';
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 const 두자 = (n) => String(n).padStart(2, '0');
@@ -46,7 +46,7 @@ const 열글자 = (i) => String.fromCharCode(65 + i);
 
 /* ── 날짜: 이 PC 가 KST 다 ── */
 const 지금 = new Date();
-const 전날 = new Date(지금.getFullYear(), 지금.getMonth(), 지금.getDate() - 1);
+const 전날 = new Date(지금.getFullYear(), 지금.getMonth(), 지금.getDate() - (process.argv.includes('--오늘까지') ? 0 : 1));   // --오늘까지: count through today (boss 2026-12-01, first fill of the December tab)
 
 /** 달 열 하나의 기간 — 그 달 1일부터, 끝난 달이면 말일까지 · 전날이 든 달이면 전날까지 · 아직 안 온 달이면 null */
 export function 기간(해, 달, 기준 = 전날) {
@@ -208,7 +208,8 @@ const 짬 = 짜임(전표);
 if (짬.탈) { 기록.탈.push(짬.탈); 끝낸다(1); }
 const 머리 = await 머리글읽는다(짬.이름표칸);
 if (머리.탈) { 기록.탈.push(머리.탈); 끝낸다(1); }
-const 달열 = 머리.열.filter((x) => x.달 && (x.갈래 === '전체' || x.갈래 === '보도자료'));
+const 달만 = Number((process.argv.find((a) => a.startsWith('--달=')) || '').slice(4)) || 0;   // --달=12: only that month's columns (boss 2026-12-01 "12월 것만 해")
+const 달열 = 머리.열.filter((x) => x.달 && (x.갈래 === '전체' || x.갈래 === '보도자료') && (!달만 || x.달 === 달만));
 const 해 = 전날.getFullYear();
 const 기간들 = {};
 for (const d of 달열) { const g = 기간(해, d.달); if (g) 기간들[d.달] = g; }
