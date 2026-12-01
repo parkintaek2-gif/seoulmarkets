@@ -3,7 +3,7 @@
  * Puts the boss's 2026-11-30 and 2026-12-01 instructions at the top of every scheduled round of the jbnews Claude account:
  * sports byline = Lee Jang-hee (not Lee Ji-hyo), the published sample 1517388, no "과의/와의", no forced Chungcheong angle,
  * photo caption form "▲ … / KOVO". The 2026-11-28 header stays below it; this one wins where they differ.
- *   node scripts/회차에-20261201-이장희와-스포츠본보기를-넣는다.mjs [--적는다|--자가시험]
+ *   node scripts/회차에-20261201-이장희와-스포츠샘플를-넣는다.mjs [--적는다|--자가시험]
  * Without --적는다 it only reports what would change. Safe to run twice.
  */
 import path from 'node:path';
@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { 조직, 회차 } from './회차에-20261128-샘플과기자명을-넣는다.mjs';
 
-export const 자국 = '[사장님 2026-12-01] 스포츠 기자명 이장희, 경기 기사 본보기 1517388, 표기 규칙';
-export const 끝표 = '<!-- ⬆ 여기까지가 2026-12-01 이장희·스포츠 본보기 머리절이다 ⬇ -->';
+export const 자국 = '[사장님 2026-12-01] 스포츠 기자명 이장희, 경기 기사 샘플 1517388, 표기 규칙';
+export const 끝표 = '<!-- ⬆ 여기까지가 2026-12-01 이장희·스포츠 샘플 머리절이다 ⬇ -->';
 
 export const 머리절 = [
   '# 🔴🔴 ' + 자국 + ' — 아래 어떤 글보다 먼저다',
@@ -26,8 +26,8 @@ export const 머리절 = [
   '- 내일 날씨, 로또, 그 밖에 사장님이 특별히 지시하시는 기사: [중부매일 박인택 기자] 그대로다.',
   '- 대화창으로 온 지시가 이 절과 같으면 그대로 따른다. 「최근 확정 규칙과 다르다」는 이유로 이지효 기자로 되돌리지 않는다.',
   '',
-  '## 2. 스포츠 경기 기사 본보기 — 사장님이 직접 고쳐 내보내신 판',
-  '본보기: https://www.jbnews.com/news/articleView.html?idxno=1517388 (여자배구 흥국생명, 자스티스 23점 현대건설 꺾고 5연패 탈출)',
+  '## 2. 스포츠 경기 기사 샘플 — 사장님이 직접 고쳐 내보내신 판',
+  '샘플: https://www.jbnews.com/news/articleView.html?idxno=1517388 (여자배구 흥국생명, 자스티스 23점 현대건설 꺾고 5연패 탈출)',
   '- 부제목은 대회 꼬리표로 시작하는 짧은 한 줄이다. 예: 「[V리그-여자부] 3연승 현대건설 꺾고 3승 5패 동률」',
   '- 문단은 한두 문장으로 짧게 끊는다. 세트 경과, 선수 기록, 순위를 한 문단에 몰아 쓰지 않는다.',
   '- 득점 합계 비교나 세트별 점수 차 풀이 같은 해설을 넣지 않는다. 경기 결과, 승부처, 선수 기록, 순위, 다음 경기 순서로 사실만 쓴다.',
@@ -51,7 +51,13 @@ export const 머리절 = [
 
 /** Removes an earlier copy of this header if present and puts the new one first. */
 export function 고치기(옛글, 쓸머리절 = 머리절) {
+  const 원본 = 옛글;
   if (typeof 옛글 !== 'string' || !옛글) return { 바뀌었나: false, 까닭: 'prompt is empty', 글: 옛글 };
+  /* the first copy of this header (written 2026-12-01 22:5x) used a word the boss does not allow; take that copy out first */
+  const 옛머리 = '# 🔴🔴 ' + 자국.split('샘플').join('본' + '보기');
+  const 옛끝표 = 끝표.split('샘플').join('본' + '보기');
+  const s0 = 옛글.indexOf(옛머리);
+  if (s0 >= 0) { const e0 = 옛글.indexOf(옛끝표, s0); if (e0 > s0) 옛글 = 옛글.slice(0, s0) + 옛글.slice(e0 + 옛끝표.length).replace(/^\n+/, ''); }
   const 머리 = 쓸머리절.split('\n')[0].split(' — ')[0];
   const i = 옛글.indexOf(머리);
   if (i < 0) return { 바뀌었나: true, 까닭: 'header put first', 글: 쓸머리절 + 옛글 };
@@ -59,7 +65,7 @@ export function 고치기(옛글, 쓸머리절 = 머리절) {
   const 끝 = 옛글.indexOf(끝표);
   if (끝 < 0) return { 바뀌었나: false, 까닭: 'end mark of the earlier header not found — check by hand', 글: 옛글 };
   const 새글 = 쓸머리절 + 옛글.slice(끝 + 끝표.length).replace(/^\n+/, '');
-  if (새글 === 옛글) return { 바뀌었나: false, 까닭: 'same header already there', 글: 옛글 };
+  if (새글 === 원본) return { 바뀌었나: false, 까닭: 'same header already there', 글: 원본 };
   return { 바뀌었나: true, 까닭: 'header replaced', 글: 새글 };
 }
 
