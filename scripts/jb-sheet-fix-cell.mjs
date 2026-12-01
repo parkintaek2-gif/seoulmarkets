@@ -3,7 +3,7 @@
 // Used to repair a cell the daily tool wrote wrongly. usage: node scripts/jb-sheet-fix-cell.mjs A8=나경화 C8=7 [--dry]
 import { 새탭에서, 자리잡기 } from './lib/cdp.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
-const id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA', gid = '1747466165', tab = '기사-보도자료';
+const id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA', gid = process.env.JB_GID || '1747466165', tab = process.env.JB_TAB || '기사-보도자료';   // JB_GID + JB_TAB: another tab of the same sheet
 const dry = process.argv.includes('--dry');
 const jobs = process.argv.slice(2).filter((a) => /^[A-Z]{1,2}\d+=/.test(a)).map((a) => { const i = a.indexOf('='); return { cell: a.slice(0, i), value: a.slice(i + 1) }; });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
