@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { CATEGORIES, SITE, SITE_URL } from '../consts';
 import { publishedArticles } from '../lib/articles';
+import tape from '../data/korea-index-tape.json';
 
 export function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
@@ -41,6 +42,24 @@ const DATA_LINKS: Record<string, { href: string; label: string }[]> = {
 };
 const dataLinks = DATA_LINKS[cat.slug] ?? [];
 
+// [2026-12-01] /equities is the top search landing page (GA4, 28 days: 58 visitors from Bing-family engines, 19 seconds each)
+// and showed no figure above the article list. Six headline indices from the same file /data/indices uses; end of day, dated.
+const HEAD_INDICES: [string, string][] = [['KOSPI시리즈', '코스피'], ['KOSDAQ시리즈', '코스닥'], ['KOSPI시리즈', '코스피 200'], ['KOSDAQ시리즈', '코스닥 150'], ['KRX시리즈', 'KRX 100'], ['KRX시리즈', 'KRX 300']];
+const tapeRows = (((tape as any).rows ?? []) as any[]);
+const snap = cat.slug === 'equities'
+  ? HEAD_INDICES.map(([fam, name]) => tapeRows.find((r) => r.family === fam && r.name === name)).filter((r) => r && r.nameEn && typeof r.close === 'number')
+  : [];
+const sd = String((tape as any)._meta?.snapshotDate ?? '');
+const snapDate = sd.length === 8
+  ? new Date(Date.UTC(Number(sd.slice(0, 4)), Number(sd.slice(4, 6)) - 1, Number(sd.slice(6, 8)))).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  : '';
+const lvl = (n: number) => n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sgn = (n: number | null) => (n == null ? 'not measured' : (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + '%');
+const dir = (n: number | null) => (n == null || n === 0 ? '' : n > 0 ? 'up' : 'down');
+const dayOf = (s: string | null) => (s && s.length === 10
+  ? new Date(Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)))).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+  : '');
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -63,6 +82,33 @@ const jsonLd = {
       <h1>{cat.label}</h1>
       <p>{cat.blurb}</p>
     </div>
+
+    {snap.length > 0 && snapDate && (
+      <section class="cat-snap" aria-label="Korean index closes">
+        <h2>Korean stock market at the close of {snapDate}</h2>
+        <div class="cat-snap__scroll">
+          <table>
+            <thead><tr><th>Index</th><th>Close</th><th>Day</th><th>Year to date</th><th>High this year</th><th>Companies</th></tr></thead>
+            <tbody>
+              {snap.map((r) => (
+                <tr>
+                  <th scope="row">{r.nameEn}</th>
+                  <td>{lvl(r.close)}</td>
+                  <td class={dir(r.changePct)}>{sgn(r.changePct)}</td>
+                  <td class={dir(r.ytdChangePct)}>{sgn(r.ytdChangePct)}</td>
+                  <td>{r.yearHigh == null ? 'not measured' : lvl(r.yearHigh)}{r.yearHighDate ? <span class="cat-snap__d"> ({dayOf(r.yearHighDate)})</span> : null}</td>
+                  <td>{r.constituentCount == null ? 'not measured' : r.constituentCount.toLocaleString('en-GB')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="cat-snap__note">
+          End-of-day figures, not live prices. Source: the Korean public-data portal and KRX index disclosures.{' '}
+          <a href="/data/indices">All KRX indices</a> &middot; <a href="/data/kospi-weights">KOSPI market cap by company</a>. Not investment advice.
+        </p>
+      </section>
+    )}
 
     {dataLinks.length > 0 && (
       <nav class="cat-data" aria-label={cat.label + ' data tables'}>
@@ -95,4 +141,15 @@ const jsonLd = {
   .cat-data ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; }
   .cat-data a { display: inline-block; padding: 0.4rem 0.7rem; border: 1px solid var(--rule); border-radius: 6px; font-size: 0.9rem; text-decoration: none; }
   .cat-data a:hover { text-decoration: underline; }
+  .cat-snap { margin: 0 0 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+  .cat-snap h2 { font-size: 1.05rem; margin: 0 0 0.7rem; }
+  .cat-snap__scroll { overflow-x: auto; }
+  .cat-snap table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .cat-snap th, .cat-snap td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  .cat-snap th:first-child { text-align: left; }
+  .cat-snap thead th { font-size: 0.8rem; font-weight: 600; opacity: 0.75; }
+  .cat-snap td.up { color: #0a7a3d; }
+  .cat-snap td.down { color: #b3261e; }
+  .cat-snap__d { opacity: 0.65; font-size: 0.85em; }
+  .cat-snap__note { margin: 0.6rem 0 0; font-size: 0.82rem; opacity: 0.8; }
 </style>
