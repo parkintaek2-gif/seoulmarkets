@@ -1,0 +1,196 @@
+[
+ {
+  "name": "이잎새",
+  "ym": "2026-01",
+  "all": {
+   "shown": 165,
+   "read": 165,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "사건·사고": 6,
+    "행정·자치": 31,
+    "교육": 25,
+    "일반": 11,
+    "지방의회": 19,
+    "보도자료": 47,
+    "일반·문화": 2,
+    "선거": 2,
+    "법조": 3,
+    "국회·정당": 3,
+    "일반·산업": 5,
+    "여행·레저": 1,
+    "스포츠": 3,
+    "포토뉴스": 2,
+    "정치일반": 2,
+    "의료": 2,
+    "인권·복지": 1
+   }
+  },
+  "press": {
+   "shown": 47,
+   "read": 47,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 47
+   }
+  }
+ },
+ {
+  "name": "이잎새",
+  "ym": "2026-02",
+  "all": {
+   "shown": 139,
+   "read": 139,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 23,
+    "일반·산업": 3,
+    "지방의회": 13,
+    "정치일반": 3,
+    "사건·사고": 4,
+    "교육": 21,
+    "포토뉴스": 4,
+    "일반": 10,
+    "스포츠": 2,
+    "선거": 18,
+    "행정·자치": 32,
+    "학술·문화재": 2,
+    "여행·레저": 1,
+    "의료": 2,
+    "맛·멋": 1
+   }
+  },
+  "press": {
+   "shown": 23,
+   "read": 23,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 23
+   }
+  }
+ },
+ {
+  "name": "김종원",
+  "ym": "2026-01",
+  "all": {
+   "shown": 75,
+   "read": 75,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 5,
+    "국회·정당": 38,
+    "대통령실·국방·외교": 24,
+    "선거": 3,
+    "행정·자치": 2,
+    "인터뷰": 1,
+    "정치일반": 2
+   }
+  },
+  "press": {
+   "shown": 5,
+   "read": 5,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 5
+   }
+  }
+ },
+ {
+  "name": "조재권",
+  "ym": "2026-06",
+  "all": {
+   "shown": 67,
+   "read": 67,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "일반": 29,
+    "보도자료": 14,
+    "사건·사고": 19,
+    "사회": 3,
+    "내부칼럼": 1,
+    "법조": 1
+   }
+  },
+  "press": {
+   "shown": 14,
+   "read": 14,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 14
+   }
+  }
+ },
+ {
+  "name": "박상철",
+  "ym": "2026-04",
+  "all": {
+   "shown": 135,
+   "read": 135,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 3,
+    "일반·산업": 60,
+    "기업·벤처": 27,
+    "건설·부동산": 20,
+    "생활경제": 14,
+    "금융·증권": 9,
+    "사회": 1,
+    "내부칼럼": 1
+   }
+  },
+  "press": {
+   "shown": 3,
+   "read": 3,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 3
+   }
+  }
+ },
+ {
+  "name": "박은지",
+  "ym": "2026-11",
+  "all": {
+   "shown": 102,
+   "read": 102,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 2,
+   "bySec": {
+    "교육": 99,
+    "내부칼럼": 1,
+    "보도자료": 2
+   }
+  },
+  "press": {
+   "shown": 2,
+   "read": 2,
+   "otherByline": 0,
+   "otherNames": [],
+   "unapproved": 0,
+   "bySec": {
+    "보도자료": 2
+   }
+  }
+ }
+]
