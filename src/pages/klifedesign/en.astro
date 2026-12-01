@@ -1,0 +1,73 @@
+---
+/**
+ * klifedesign.net/en — the company home page in English (boss 2026-12-01: 「영어페이지 만들어」). Same layout as index.astro; language only.
+ * klifedesign.net — 케이라이프디자인 회사 홈페이지 (한 페이지)
+ *
+ * 사장님 2026-11-22 — 「나머진 다 빼. 회사소개와 사이트 세 개 소개만」
+ * 사장님 2026-11-27 — 디자인 초안 셋 가운데 B안(남색 바탕 + 등고선)을 고르셨다(「이걸로」).
+ *
+ * ⛔ 문장 넷은 사장님 문장이다. 한 글자도 고치지 않는다 — 조사·띄어쓰기·마침표까지 그대로.
+ *    정본: docs/계획-케이라이프디자인-홈페이지-최종.md
+ * ⛔ 넣는 것은 둘뿐이다(회사 소개 · 사이트 세 개 안내 카드). 다른 칸을 더하지 않는다.
+ * ⛔ 셋째 카드 이름은 「에스마켓츠」다. 주소는 seoulmarkets.com 그대로다.
+ * 회사 정보는 케이라이프맵 화면에 적힌 것과 같다.
+ *
+ * 이 페이지는 다른 사이트의 레이아웃을 쓰지 않는다 — 머리말·꼬리말·광고·계측이 섞이지 않게 문서 전체를 여기 적는다.
+ * server.mjs 의 SITE_PREFIX 가 klifedesign.net 의 `/` 를 이 파일(dist/klifedesign.html)로 보낸다.
+ */
+const 회사 = 'KLifeDesign';
+const 소개 = 'We offer three maps and navigators to help you chart your life.';
+const 카드 = [
+  { 이름: 'KLifeMap.AI', 문장: 'Saju, horoscopes, compatibility and date selection: we draw the maps you need for your life.', 주소: 'https://klifemap.ai/?lang=en', 보임: 'klifemap.ai' },
+  { 이름: '100-Year Map', 문장: 'A life navigator that guides you through your questions, from age 0 to 100. (In Korean)', 주소: 'https://100yearmap.com', 보임: '100yearmap.com' },
+  { 이름: 'SeoulMarkets', 문장: 'Financial market data for Asia and the Gulf region, in English.', 주소: 'https://seoulmarkets.com', 보임: 'seoulmarkets.com' },
+];
+const 정보 = ['Company: KLifeDesign Co., Ltd.', 'Business registration no.: 456-87-03384', 'Address: 101, Retail Bldg. 1, 441 Namsejong-ro (Boram-dong), Sejong, Republic of Korea', 'Customer service: +82-70-5236-1029', 'Email: cs@klifedesign.net'];
+const 저작 = '© 2026 KLifeDesign Co., Ltd. All rights reserved.';
+const 등고선 = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520"><g fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-width="1.2"><path d="M-20 420C120 340 220 470 380 400S640 300 920 380"/><path d="M-20 360C140 280 240 400 400 330S660 240 920 310"/><path d="M-20 300C160 220 260 330 420 262S680 180 920 240"/><path d="M-20 240C180 160 280 262 440 196S700 122 920 172"/><path d="M-20 180C200 100 300 196 460 132S720 64 920 106"/><path d="M-20 120C220 44 320 130 480 70S740 8 920 42"/><circle cx="640" cy="150" r="46"/><circle cx="640" cy="150" r="82"/><circle cx="640" cy="150" r="122"/></g></svg>');
+const 바탕그림 = `background-image:url("data:image/svg+xml,${등고선}")`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{회사}</title>
+<meta name="description" content={소개}>
+<link rel="canonical" href="https://klifedesign.net/en">
+<link rel="alternate" hreflang="ko" href="https://klifedesign.net/">
+<link rel="alternate" hreflang="en" href="https://klifedesign.net/en">
+<link rel="alternate" hreflang="x-default" href="https://klifedesign.net/">
+<meta property="og:title" content={회사}>
+<meta property="og:description" content={소개}>
+<meta property="og:url" content="https://klifedesign.net/en">
+<meta property="og:type" content="website">
+<style is:inline>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;background:#f3f5f9;color:#0f1b2d}
+a{color:inherit;text-decoration:none}
+.hero{background-color:#0f2a4a;background-repeat:no-repeat;background-position:right -40px top -20px;background-size:900px auto;color:#fff;padding:110px 28px 170px}
+.in{max-width:1040px;margin:0 auto}
+h1{font-size:44px;margin:0 0 20px;font-weight:800;letter-spacing:-.01em}
+.lead{font-size:21px;line-height:1.65;margin:0;max-width:640px;color:#dbe6f5}
+.cards{max-width:1040px;margin:-96px auto 0;padding:0 28px 88px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:28px 26px 24px;box-shadow:0 10px 30px rgba(15,42,74,.12);border-top:4px solid #2f7de1;min-height:232px}
+.card:nth-child(2){border-top-color:#1aa389}.card:nth-child(3){border-top-color:#e0892a}
+.card:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}
+.card h2{font-size:21px;margin:0 0 12px;font-weight:700}
+.card p{font-size:16px;line-height:1.7;color:#445061;margin:0 0 22px;flex:1}
+.card span{font-size:14px;font-weight:700;color:#0f2a4a;border:1px solid #c9d3e2;border-radius:999px;padding:8px 14px;align-self:flex-start}
+.lang{margin:0 0 34px;text-align:right;font-size:14px;font-weight:700}.lang a{display:inline-block;color:#dbe6f5;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px}.lang a:hover,.lang a:focus-visible{background:rgba(255,255,255,.12)}
+footer{background:#0f2a4a;color:#a9b9cf;font-size:13px;line-height:1.8;padding:30px 28px 40px}
+footer p{margin:0 auto;max-width:1040px}
+@media(max-width:760px){.hero{padding:72px 22px 130px;background-size:620px auto}h1{font-size:32px}.lead{font-size:18px}.cards{grid-template-columns:1fr;margin-top:-84px;padding:0 22px 56px;gap:14px}.card{min-height:0}}
+</style>
+</head>
+<body>
+<section class="hero" style={바탕그림}><div class="in"><p class="lang"><a href="/" hreflang="ko" lang="ko">한국어</a></p><h1>{회사}</h1><p class="lead">{소개}</p></div></section>
+<main class="cards">
+{카드.map((c) => (<a class="card" href={c.주소}><h2>{c.이름}</h2><p>{c.문장}</p><span>{c.보임}</span></a>))}
+</main>
+<footer><p>{정보.join(' · ')}</p><p>{저작}</p></footer>
+</body>
+</html>

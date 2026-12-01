@@ -34,6 +34,9 @@ const 바탕그림 = `background-image:url("data:image/svg+xml,${등고선}")`;
 <title>{회사}</title>
 <meta name="description" content={소개}>
 <link rel="canonical" href="https://klifedesign.net/">
+<link rel="alternate" hreflang="ko" href="https://klifedesign.net/">
+<link rel="alternate" hreflang="en" href="https://klifedesign.net/en">
+<link rel="alternate" hreflang="x-default" href="https://klifedesign.net/">
 <meta property="og:title" content={회사}>
 <meta property="og:description" content={소개}>
 <meta property="og:url" content="https://klifedesign.net/">
@@ -53,13 +56,14 @@ h1{font-size:44px;margin:0 0 20px;font-weight:800;letter-spacing:-.01em}
 .card h2{font-size:21px;margin:0 0 12px;font-weight:700}
 .card p{font-size:16px;line-height:1.7;color:#445061;margin:0 0 22px;flex:1}
 .card span{font-size:14px;font-weight:700;color:#0f2a4a;border:1px solid #c9d3e2;border-radius:999px;padding:8px 14px;align-self:flex-start}
+.lang{margin:0 0 34px;text-align:right;font-size:14px;font-weight:700}.lang a{display:inline-block;color:#dbe6f5;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px}.lang a:hover,.lang a:focus-visible{background:rgba(255,255,255,.12)}
 footer{background:#0f2a4a;color:#a9b9cf;font-size:13px;line-height:1.8;padding:30px 28px 40px}
 footer p{margin:0 auto;max-width:1040px}
 @media(max-width:760px){.hero{padding:72px 22px 130px;background-size:620px auto}h1{font-size:32px}.lead{font-size:18px}.cards{grid-template-columns:1fr;margin-top:-84px;padding:0 22px 56px;gap:14px}.card{min-height:0}}
 </style>
 </head>
 <body>
-<section class="hero" style={바탕그림}><div class="in"><h1>{회사}</h1><p class="lead">{소개}</p></div></section>
+<section class="hero" style={바탕그림}><div class="in"><p class="lang"><a href="/en" hreflang="en" lang="en">English</a></p><h1>{회사}</h1><p class="lead">{소개}</p></div></section>
 <main class="cards">
 {카드.map((c) => (<a class="card" href={c.주소}><h2>{c.이름}</h2><p>{c.문장}</p><span>{c.보임}</span></a>))}
 </main>
