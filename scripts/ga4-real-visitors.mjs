@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import { 토큰받기 } from './ga4-report.mjs';
 const days = Number(process.argv[2] || 56);
+const byDay = Number((process.argv.find((a) => a.startsWith("--byday=")) || "").slice(8)) || 7;
 const property = process.env.GA4_PROPERTY || '549135289';
 const envText = fs.existsSync('C:/Users/User/Documents/GitHub/dataeconomics/.env') ? fs.readFileSync('C:/Users/User/Documents/GitHub/dataeconomics/.env', 'utf8') : '';
 const keyFile = process.env.GOOGLE_APPLICATION_CREDENTIALS || ((envText.match(/^GOOGLE_APPLICATION_CREDENTIALS[ \t]*=[ \t]*(.+)$/m) || [])[1] || '').trim().replace(/^["']|["']$/g, '');
@@ -30,7 +31,7 @@ for (const s of ['KLifeMap', 'SeoulMarkets', '100yearmap']) {
     const w = dates.slice(i - 7, i); const a = w.reduce((t, d) => t + (all.get(s + ' ' + d) || 0), 0) / 7, r = w.reduce((t, d) => t + (real.get(s + ' ' + d) || 0), 0) / 7;
     console.log('  ' + w[6] + ' | ' + a.toFixed(1) + ' | ' + r.toFixed(1));
   }
-  console.log('  last 7 days by day (real): ' + dates.slice(-7).map((d) => d.slice(4) + ' ' + (real.get(s + ' ' + d) || 0)).join(' · '));
+  console.log('  last ' + byDay + ' days by day (real): ' + dates.slice(-byDay).map((d) => d.slice(4) + ' ' + (real.get(s + ' ' + d) || 0)).join(' · '));
 }
 // where the real visitors came from, last 28 days
 const src = new Map();
