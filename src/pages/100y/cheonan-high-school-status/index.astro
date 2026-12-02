@@ -1,0 +1,9 @@
+---
+/**
+ * /100y/cheonan-high-school-status — 천안시 고등학교 현황 (본문은 SchoolRegionPage.astro, 학교 이름 목록 포함)
+ * 글감 근거(2026-12-03): 네이버 월 검색량 천안시 고등학교 현황 PC 10 미만·모바일 10 — docs/근거-20261203-백년지도.md
+ */
+import SchoolRegionPage from '../../../components/SchoolRegionPage.astro';
+---
+
+<SchoolRegionPage 시도="충청남도" 이름="천안시" 키="cheonan-high-school-status" 구목록={["천안시 동남구", "천안시 서북구"]} 목록급="고" 목록말="현황" />

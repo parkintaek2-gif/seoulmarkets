@@ -473,6 +473,9 @@ export const GET: APIRoute = () => {
     { path: '/jeonnam-school-count', priority: '0.7', changefreq: 'yearly' },
     { path: '/gwangju-school-count', priority: '0.7', changefreq: 'yearly' },
     { path: '/jeju-school-count', priority: '0.7', changefreq: 'yearly' },
+    { path: '/suwon-high-school-list', priority: '0.7', changefreq: 'yearly' },
+    { path: '/suwon-middle-school-list', priority: '0.7', changefreq: 'yearly' },
+    { path: '/cheonan-high-school-status', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-30 — 학생·학급·교원·특수학교·대학 수 지면 8장(네이버 자동완성 근거 확인분) */
     { path: '/elementary-students-by-area', priority: '0.7', changefreq: 'yearly' },
     { path: '/middle-students-by-area', priority: '0.7', changefreq: 'yearly' },

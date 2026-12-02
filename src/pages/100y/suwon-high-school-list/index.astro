@@ -1,0 +1,9 @@
+---
+/**
+ * /100y/suwon-high-school-list — 수원시 고등학교 목록 (본문은 SchoolRegionPage.astro, 학교 이름 목록 포함)
+ * 글감 근거(2026-12-03): 네이버 월 검색량 수원시 고등학교 목록 PC 10 미만·모바일 30 — docs/근거-20261203-백년지도.md
+ */
+import SchoolRegionPage from '../../../components/SchoolRegionPage.astro';
+---
+
+<SchoolRegionPage 시도="경기도" 이름="수원시" 키="suwon-high-school-list" 구목록={["수원시 장안구", "수원시 권선구", "수원시 팔달구", "수원시 영통구"]} 목록급="고" 목록말="목록" />
