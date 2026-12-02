@@ -37,7 +37,7 @@ It is also why we keep insisting that a [pay ranking hides the distribution behi
 
 ## What we report, and what we won't
 
-We report the overtime-hours series, because it is real and reproducible. What we will not do is translate a 30% fall in hours into a verdict about whether workers are better or worse off — because the pay side of that trade is not in the hours number, and we do not manufacture figures we have not measured. We would rather show you the hours, and name plainly that pay is a separate series we are not claiming to have moved. **This is a statistic, not a settlement.**
+We report the overtime-hours series, because it is real and reproducible. What we will not do is translate a 30% fall in hours into a verdict about whether workers are better or worse off — because the pay side of that trade is not in the hours number, and we do not manufacture figures we have not measured. We would rather show you the hours, and name plainly that pay is a separate series we are not claiming to have moved.
 
 ## The debate
 

@@ -50,5 +50,3 @@ KOSPI did better in **15 of 20** pairs, with a median lead of **23.9 points**. E
 Across all index families, 28 of 53 KOSPI-series indices and 4 of 39 KOSDAQ-series indices are up. The one KOSDAQ index with a large gain is KOSDAQ 150 Information Technology, +22.74%.
 
 The split is wide inside the same industry, so industry alone does not explain it.
-
-*This is statistics, not you or your portfolio.*

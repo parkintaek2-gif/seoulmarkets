@@ -37,7 +37,7 @@ Every listed company in Korea reports its average pay by gender twice a year, in
 | Men earn 50–100% more | 25.0% |
 | Men earn more than double | 3.3% |
 
-*This is a statistic, not a portrait of any one workplace — most companies cluster in the "men earn 5–50% more" band, but the band is wide, and a fifth sit past it.*
+*Most companies cluster in the "men earn 5–50% more" band, but the band is wide, and a fifth sit past it.*
 
 ## The number that summarizes it, and the number that doesn't
 

@@ -77,6 +77,4 @@ Four in ten KOSPI companies sold at least a trillion won, against 3% of KOSDAQ c
 
 Revenue is sales, not profit and not value. Sales between group companies may be counted more than once in the total, and we did not remove them. Neither the bands nor the shares say what size is better, and we give no benchmark or other country's figure.
 
-*This is statistics, not you or your company.*
-
 Related: [two companies are 46% of market value](/article/korea-top-two-companies-46-percent-of-listed-market-value-2026) and [capital intensity by industry](/article/korea-capital-intensity-by-industry-assets-per-won-of-revenue-2025).

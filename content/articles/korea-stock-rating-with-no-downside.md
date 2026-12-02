@@ -35,7 +35,7 @@ This is the same problem we keep finding in different clothes. A market-value le
 
 ## Why we won't turn it into a signal
 
-We could rank brokers by how bullish they are, or build a "consensus buy" score. We won't, for the reason we keep repeating: the compression is exactly where the honesty leaks out. We would rather show you the distribution — how many buys, how few holds, how vanishingly few sells — and let you decide what a "buy" is worth in a market where sell is almost never said. **This is a statistic, not a recommendation.**
+We could rank brokers by how bullish they are, or build a "consensus buy" score. We won't, for the reason we keep repeating: the compression is exactly where the honesty leaks out. We would rather show you the distribution — how many buys, how few holds, how vanishingly few sells — and let you decide what a "buy" is worth in a market where sell is almost never said.
 
 ## The debate
 

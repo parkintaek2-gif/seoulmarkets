@@ -69,6 +69,4 @@ The Financial Services group of 114 companies had a median of 60.9%, close to th
 
 Book equity is an accounting figure. A company with a low ratio may be financed by long, cheap loans, and one with a high ratio may simply be small. We do not say which is stronger.
 
-*This is statistics, not you or your company.*
-
 Related: [888 companies owe more than their equity](/article/korea-debt-to-equity-above-one-888-companies-27-percent-of-market-value-2025) and [15 companies with negative equity](/article/korea-negative-equity-15-companies-liabilities-above-assets-2025).

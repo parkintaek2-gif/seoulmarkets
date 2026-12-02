@@ -73,6 +73,4 @@ The highest medians were Information Services at **6.6%** (7 of 33 at or below z
 
 Net margin is one year's ratio and includes one-off items. A low margin can be a business that moves large volumes cheaply, and a high one can be a single gain. We do not rank industries as better or worse, and we do not say any margin is normal.
 
-*This is statistics, not you or your company.*
-
 Related: [212 companies earned an operating profit and still reported a net loss](/article/korea-operating-profit-but-net-loss-212-companies-2025) and [operating losses by industry](/article/korea-operating-loss-rate-by-industry-research-and-development-49-of-55-2025).

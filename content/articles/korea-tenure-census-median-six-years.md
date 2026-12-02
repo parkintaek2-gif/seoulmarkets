@@ -37,7 +37,7 @@ Every listed company in Korea reports its staff's average tenure once a year, in
 | 10–15 years | 15.4% |
 | 15+ years | 5.7% |
 
-*This is a statistic, not a portrait of any one workplace. Most companies cluster in the 3-to-10-year range, but the tails matter: roughly 1 in 8 companies sit under 3 years, and 1 in 17 sit at 15 years or beyond.*
+*Most companies cluster in the 3-to-10-year range, but the tails matter: roughly 1 in 8 companies sit under 3 years, and 1 in 17 sit at 15 years or beyond.*
 
 ## The number that summarizes it, and the number that doesn't
 

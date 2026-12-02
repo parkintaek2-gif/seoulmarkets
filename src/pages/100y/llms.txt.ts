@@ -91,7 +91,7 @@ export const GET: APIRoute = () =>
 
 > Korean life-course data, by the numbers — school, work, marriage, housing, aging.
 > We do not rank or judge. We show what real people's data says, sourced and dated.
-> "This is a statistic, not you." We never write "you should" or "it's too late/early."
+> We never write "you should" or "it's too late/early."
 
 100yearmap.com maps a Korean life from age 0 to 100 using government statistics
 (KOSIS, NEIS, university disclosure data, KDI, National Pension Service, etc.).

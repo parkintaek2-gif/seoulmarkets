@@ -86,6 +86,4 @@ Of the **2,536** companies with both a total assets figure and a market value, *
 
 Total assets add up where one listed company holds shares in another, and we did not net those out. Size by assets is not size by sales, profit or value. We do not say any band is better.
 
-*This is statistics, not you or your company.*
-
 Related: [two companies are 46% of market value](/article/korea-top-two-companies-46-percent-of-listed-market-value-2026) and [revenue size bands](/article/korea-revenue-size-bands-2025-97-companies-above-5-trillion-won-73-percent-of-sales).

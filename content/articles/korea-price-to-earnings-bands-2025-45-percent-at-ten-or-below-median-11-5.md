@@ -71,6 +71,4 @@ KOSPI's median was lower than KOSDAQ's by about 1.6 turns. KONEX has only four c
 
 The P/E here is trailing and annual. It mixes a price from November 2026 with profit from 2025, and a company whose earnings changed in 2026 will look different once its next report is filed. One-off gains also move it. We do not say a low P/E is good or a high one is bad: the table shows only how the companies were spread across the bands.
 
-*This is statistics, not you or your company.*
-
 Related: [return on equity bands](/article/korea-return-on-equity-bands-2025-38-percent-at-zero-or-below-6-percent-of-value) and [62% of companies below book value](/article/korea-below-book-value-share-62-percent-but-22-percent-of-market-cap-2026).

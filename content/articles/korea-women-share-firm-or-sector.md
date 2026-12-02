@@ -35,7 +35,7 @@ A single workforce-share figure also flattens the fact that "share of women" mea
 
 ## Why we publish the spread, not the ranking
 
-We could rank every listed firm by female share and hand you a leaderboard. We won't, for the reason we keep coming back to: a single number turns a distribution into a verdict, and here the distribution is the whole point. Pay itself already [rises with firm size at every step](https://seoulmarkets.com/article/korea-bigger-firms-pay-more-every-step); workforce composition varies with sector just as strongly. We would rather show you the spread by sector, and the gap between the payroll and the boardroom, than compress it into a rank that quietly credits or blames firms for the industry they are in. **This is a statistic, not a scorecard.**
+We could rank every listed firm by female share and hand you a leaderboard. We won't, for the reason we keep coming back to: a single number turns a distribution into a verdict, and here the distribution is the whole point. Pay itself already [rises with firm size at every step](https://seoulmarkets.com/article/korea-bigger-firms-pay-more-every-step); workforce composition varies with sector just as strongly. We would rather show you the spread by sector, and the gap between the payroll and the boardroom, than compress it into a rank that quietly credits or blames firms for the industry they are in.
 
 ## The debate
 

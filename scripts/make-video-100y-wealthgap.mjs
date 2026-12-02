@@ -178,7 +178,6 @@ export function 칸HTML(초) {
 
     <div class="막"></div>
     <div class="끝">
-      <b>이것은 통계이지<br>당신이 아닙니다.</b>
       <span>100yearmap.com/wealth-gap</span>
       <i>가계금융복지조사 · ${연도들.length}개년 · 받은 날 ${d.받은때}</i>
     </div>
@@ -235,8 +234,6 @@ if (내가돌려졌다 && process.argv.includes('--selftest')) {
   재본다('표 줄 수가 표연도 수와 같다(최근 5개년)', (칸HTML(7).match(/class="ㄹ/g) ?? []).length, 표연도들.length);
   재본다('표연도가 전체 연도의 마지막 조각이다(유리한 해 고르지 않음)',
     연도들.slice(-표연도들.length), 표연도들);
-  재본다('⭐ 이것은 통계이지 당신이 아니다 문구가 끝에 있다', 글자만(칸HTML(13)),
-    (s) => s.includes('통계이지') && s.includes('당신이 아닙니다'));
   재본다('⛔ 판정하는 말을 안 쓴다', [1.5, 7, 9, 13].map((t) => 글자만(칸HTML(t))).join(''),
     (s) => !/\b(많다|적다|좋다|나쁘다|심각하다)\b/.test(s));
 

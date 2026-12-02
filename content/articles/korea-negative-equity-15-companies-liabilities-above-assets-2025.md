@@ -71,6 +71,4 @@ Thirteen of the 15 are measured on a consolidated basis and two on a separate ba
 
 A balance sheet at one date does not tell what happens next. We do not know whether any of the 15 raised capital, converted debt or sold assets after year-end, because the tape holds only the annual report. We also did not apply the legal impairment test, which compares equity with registered capital and would give a different, larger list.
 
-*This is statistics, not you or your company.*
-
 Related: [888 companies owe more than their equity](/article/korea-debt-to-equity-above-one-888-companies-27-percent-of-market-value-2025) and [accumulated deficits at 24% of companies](/article/korea-accumulated-deficit-24-percent-of-companies-2-7-percent-of-value).

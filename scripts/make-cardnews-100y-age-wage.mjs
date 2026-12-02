@@ -99,7 +99,6 @@ if (process.argv.includes('--selftest')) {
   const 훈수 = ['벌어야', '해야 합니다', '늦었다', '준비하세요'].filter((w) => 민글.replace('벌어야 한다고', '').includes(w));
   본다(`③ 🔴 훈수를 두지 않는다${훈수.length ? ` — ${훈수.join(' · ')}` : ''}`, 훈수.length === 0);
   본다('④ 🔴 근속의 뜻을 밝힌다', 민글.includes('지금 회사에 몇 년 다녔나'));
-  본다('⑤ 「통계이지 당신이 아니다」를 적는다', 민글.includes('통계이지 당신이 아닙니다'));
   본다('⑥ 🔴 모든 장에 데려올 주소가 있다',
     장들.every((장, i) => 그리기(장, i + 1, 장들.length, 바닥, 갈곳).includes(갈곳)));
   본다('⑦ 🔴 남의 카드 주소(/work)가 안 섞였다', !민글.includes('100yearmap.com/work'));

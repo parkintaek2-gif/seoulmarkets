@@ -60,7 +60,7 @@ The most-covered company of the week was not a memory maker. It was **Samsung El
 
 Of the 46 reports, 42 carried a rating. Every one of the 42 was Buy: 30 written as "Buy", 11 as the Korean word for it, one as "Strong Buy". The four without were three Meritz notes and one Hanwha note.
 
-*These are counts of published targets, not forecasts. This is statistics, not a view on any company.*
+*These are counts of published targets, not forecasts.*
 
 Related: [LS Electric, the most-covered stock of the month](/article/ls-electric-most-covered-korean-stock-october-2026-analyst-reports) · [Hyundai Rotem targets halved](/article/hyundai-rotem-target-prices-halved-october-2026) · [which brokers cut and which held](/article/korean-brokers-target-price-cuts-raises-by-house-october-2026).
 More from the same data: [As KOSPI slid in October, Korean analysts cut more target prices than they raised — and still said Buy](/article/korea-analyst-target-price-cuts-october-2026) · [Analysts cut target prices on HYBE, YG and JYP in October](/article/hybe-yg-jyp-sm-target-prices-cut-all-buy-october-2026) · [A third of Korea's listed companies drew an analyst report this year — research piles on a short list](/article/korean-analyst-attention-few-names).

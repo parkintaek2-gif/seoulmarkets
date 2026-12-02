@@ -27,5 +27,5 @@
   <text x="500" y="472" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#b53434">3 &#183; the hours</text>
   <text x="500" y="512" font-family="Georgia, serif" font-size="20" fill="#33404f">monthly pay is not pay-per-hour &#8212; the hours underneath moved</text>
 
-  <text x="80" y="588" font-family="'Segoe UI', Arial, sans-serif" font-size="18" fill="#8a929e">SeoulMarkets &#183; this is a statistic, not you &#183; distributions, not averages</text>
+  <text x="80" y="588" font-family="'Segoe UI', Arial, sans-serif" font-size="18" fill="#8a929e">SeoulMarkets &#183; distributions, not averages</text>
 </svg>

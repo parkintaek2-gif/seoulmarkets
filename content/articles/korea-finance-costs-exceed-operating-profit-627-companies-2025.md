@@ -46,5 +46,3 @@ At the other end, **424** companies (32.8%) earned at least three times their fi
 ## Read with care
 
 Finance costs include more than interest, and we did not net cash or interest income. A company on this list is not shown to be in difficulty. The table counts a ratio, nothing more.
-
-*This is statistics, not you or your company.*

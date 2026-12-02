@@ -37,7 +37,7 @@ The youth rate is not a small version of the national one. It runs [about twice 
 
 ## What we report, and what we won't
 
-We report the published rate, because it is real and reproducible. What we will not do is tell you the fall is simply "good" — because the rate itself does not carry the one piece of information that would settle it: how many left the labour force versus how many found work. That split is not in the number, so we do not invent it. As always, we would rather show you the rate and name what it cannot separate than hand you a clean verdict the arithmetic does not support. **This is a statistic, not a conclusion.**
+We report the published rate, because it is real and reproducible. What we will not do is tell you the fall is simply "good" — because the rate itself does not carry the one piece of information that would settle it: how many left the labour force versus how many found work. That split is not in the number, so we do not invent it. As always, we would rather show you the rate and name what it cannot separate than hand you a clean verdict the arithmetic does not support.
 
 ## The debate
 

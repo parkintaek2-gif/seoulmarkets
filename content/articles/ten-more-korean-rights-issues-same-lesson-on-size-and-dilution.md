@@ -77,4 +77,4 @@ filings is still not a large enough sample to prove that statistically — but i
 data point in the same direction, and we're reporting it as exactly that: a second data point, not
 a proof.
 
-*These are statistics, not you. This is not investment advice.*
+*This is not investment advice.*

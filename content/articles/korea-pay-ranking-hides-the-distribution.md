@@ -41,7 +41,7 @@ Monthly pay is pay-per-month, not pay-per-hour — and the hours underneath have
 
 ## Why we won't rank it for you
 
-We could publish our own single-number pay league table. We don't, for the same reason we [describe market value as capital intensity rather than productivity](https://seoulmarkets.com/article/korea-market-cap-is-not-productivity): a ranking is a compression, and this particular compression throws away exactly the parts — the spread, the gap, the hours — that tell you whether a job is actually good. We would rather hand you the distribution and let you read it. **This is a statistic, not you.**
+We could publish our own single-number pay league table. We don't, for the same reason we [describe market value as capital intensity rather than productivity](https://seoulmarkets.com/article/korea-market-cap-is-not-productivity): a ranking is a compression, and this particular compression throws away exactly the parts — the spread, the gap, the hours — that tell you whether a job is actually good. We would rather hand you the distribution and let you read it.
 
 ## The debate
 
