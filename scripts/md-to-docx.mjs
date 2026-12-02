@@ -28,7 +28,7 @@ const require = createRequire(import.meta.url);
 
 export const 글꼴 = '맑은 고딕';
 /** 본문 폭(DXA). A4 세로에서 좌우 여백 1인치를 뺀 값 */
-export const 본문폭 = 9360;
+export const 본문폭 = Number(process.env.DOCX_BODY_WIDTH) || 9360; // [2026-12-02] 한글(HWP) 기본 여백(좌우 30mm)에 붙일 문서는 DOCX_BODY_WIDTH=8400 으로 줄인다 — 9360 이면 표가 A4 밖으로 넘친다
 
 /* ───────────────────────── 마크다운 읽기 ───────────────────────── */
 
