@@ -50,7 +50,7 @@ export const 도구표 = [
 
 const 안내 = 'SeoulMarkets serves Korean (KRX/DART/customs) and UAE (ADX/DFM) market data normalised to English. '
   + 'Every result names its source and the date it was collected. Fields the source did not provide are marked as not collected, never filled with zero. '
-  + 'These are statistics, not investment advice. Free tier is rate-limited; licences: https://seoulmarkets.com/pricing';
+  + 'Not investment advice. Free tier is rate-limited; licences: https://seoulmarkets.com/pricing';
 
 /** MCP 가 보는 도구 목록 */
 export function 도구목록() {
