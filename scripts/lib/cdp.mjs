@@ -48,7 +48,8 @@
  *   node scripts/lib/cdp.mjs --자가시험    (붙지 않고 돌아가는 부분만 잰다)
  */
 
-export const 기본뿌리 = 'http://127.0.0.1:9222';
+/* CDP_ROOT lets a run reach the Chrome that holds the logins when another Chrome has taken IPv4 9222 (2026-12-02: the login Chrome was listening on [::1] only) */
+export const 기본뿌리 = process.env.CDP_ROOT || 'http://127.0.0.1:9222';
 
 /** 포트가 열렸나부터 잰다. ⛔ 「안 된다」고 적기 전에 이것을 먼저 본다 */
 export async function 포트살았나(뿌리 = 기본뿌리, 제한 = 5000) {
