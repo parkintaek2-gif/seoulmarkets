@@ -7,7 +7,7 @@ const puppeteer = require('puppeteer-core');
 const [, , ours, ...qs] = process.argv;
 const mkt = process.env.SERP_MKT || 'en-US'; const engine = process.env.SERP_ENGINE || 'bing';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
+const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://127.0.0.1:9222', defaultViewport: null });
 const p = await b.newPage();
 try {
   for (const q of qs) {

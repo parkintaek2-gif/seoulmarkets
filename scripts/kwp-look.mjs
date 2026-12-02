@@ -6,7 +6,7 @@ const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/p
 const puppeteer = require('puppeteer-core');
 const [, , url, out] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
+const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://127.0.0.1:9222', defaultViewport: null });
 const p = await b.newPage();
 try {
   await p.setViewport({ width: 1400, height: 950 });

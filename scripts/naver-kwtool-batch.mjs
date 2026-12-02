@@ -10,7 +10,7 @@ const puppeteer = require('puppeteer-core');
 const list = [...new Set(fs.readFileSync(process.argv[2], 'utf8').split('\n').map((x) => x.replace(/\s+/g, '').trim()).filter(Boolean))];
 const keep = Number(process.argv[3] || 5);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 240000 });
+const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 240000 });
 const p = await b.newPage();
 const clickExact = async (label) => { const pt = await p.evaluate((m) => { const e = [...document.querySelectorAll('a, button, span, div')].filter((x) => (x.innerText || '').trim() === m && x.getBoundingClientRect().width > 0).pop(); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, label); if (!pt) return false; await p.mouse.click(pt.x, pt.y); return true; };
 try {

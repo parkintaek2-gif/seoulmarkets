@@ -6,7 +6,7 @@ const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/p
 const puppeteer = require('puppeteer-core');
 const [, , au, outDir, ...seeds] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 240000 });
+const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 240000 });
 const p = await b.newPage();
 const shot = (n) => p.screenshot({ path: outDir + '/kwi-' + n + '.png' }).catch(() => {});
 const clickText = async (re, sel = 'div, span, button, material-button, a') => {
