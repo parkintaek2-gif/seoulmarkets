@@ -36,6 +36,7 @@ export const 지시길 = 'docs/지시-중부매일-날씨.txt';
 export const 기사길 = 'docs/기사-중부매일-날씨-오늘.txt';
 export const 자리표 = '<<<여기에 오늘 잰 예보를 넣는다>>>';
 export const 날씨회차 = '10';
+export const 시킨대화길 = 'docs/고정업무-마커/날씨-시킨대화.txt';
 
 /** 잰 값을 사람이 읽는 사실 묶음으로 — ⛔ 못 잰 곳이 있으면 null (안 시킨다) */
 export function 사실묶기(잰글, 이제 = new Date()) {
@@ -224,7 +225,14 @@ if (나인가) {
   console.log(`\n→ ${날씨회차}시 회차(중부매일 계정)에 시킨다. ⛔ 내가 쓰지 않는다.`);
   const r = spawnSync(process.execPath,
     [path.join(뿌리, 'scripts', '시킨다-중부매일-기사.mjs'), '--회차', 날씨회차, '--글', 지시길],
-    { cwd: 뿌리, encoding: 'utf8', timeout: 7 * 60 * 1000, stdio: 'inherit' });
+    { cwd: 뿌리, encoding: 'utf8', timeout: 7 * 60 * 1000, stdio: ['ignore', 'pipe', 'inherit'] });
+  process.stdout.write(String(r.stdout ?? ''));
+  /* 🔴 [2026-12-03] 09:20 에는 10시 회차의 오늘 실행(09:25)이 아직 없어 «어제 실행 대화»에 시킨다.
+     수집기는 오늘 실행만 읽어 그 원고를 놓쳤다(12-03 사장님께 가는 메일이 빠졌다).
+     ⇒ 시킨 대화 주소를 날짜와 함께 적어 두고, 수집기가 10시 오늘 실행에 기사가 없으면 여기를 읽는다. */
+  const 대화 = (String(r.stdout ?? '').match(/https:\/\/claude\.ai\/chat\/[0-9a-f-]{36}/) || [])[0];
+  if (대화) fs.writeFileSync(path.join(뿌리, 시킨대화길), 오늘글 + '\t' + 대화 + '\n', 'utf8');
+  else console.log('⚠ 시킨 대화 주소를 못 읽었다 — 수집기가 이 원고를 못 찾을 수 있다');
   if (r.status !== 0) { console.log('\n🔴 시키지 못했다 — 위 까닭을 본다'); process.exit(1); }
 
   console.log('\n✅ 시켰다. 다음 거둠에서 받아 데스킹에 건다.');

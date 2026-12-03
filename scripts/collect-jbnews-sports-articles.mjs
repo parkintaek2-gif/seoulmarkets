@@ -3341,10 +3341,30 @@ try {
     for (let i = 0; i < 20; i++) { await 잠깐(2500); if (await page.evaluate(() => document.querySelectorAll('[data-testid="assistant-message"]').length > 0)) break; }
     await 잠깐(3000);
 
-    const 본문 = await page.evaluate(() => {
+    let 본문 = await page.evaluate(() => {
       const n = [...document.querySelectorAll('[data-testid="assistant-message"]')];
       return n.length ? n[n.length - 1].innerText : '';
     });
+    /* 🔴🔴 [2026-12-03] 날씨 원고는 09:20 에 «어제 실행 대화»로 시켜진다(오늘 실행은 09:25 에야 생긴다).
+       오늘 실행은 「이미 보냈다」고 쓰지 않으니, 여기만 보면 원고를 놓친다 — 12-03 에 사장님께 가는 메일이 빠졌다.
+       ⇒ 10시 오늘 실행에 기사가 없으면 auto-weather-article 이 적어 둔 «오늘 시킨 대화»를 읽는다.
+       ⛔ 날짜가 오늘이 아닌 줄은 읽지 않는다 — 어제 원고를 오늘 것으로 보내지 않는다. */
+    if (시 === '10' && !기사인가(본문)) {
+      try {
+        const 줄 = fs.readFileSync(path.join(뿌리, 'docs', '고정업무-마커', '날씨-시킨대화.txt'), 'utf8').trim().split('\t');
+        if (줄[0] === 날 && /^https:\/\/claude\.ai\/chat\//.test(줄[1] || '')) {
+          await page.goto(줄[1], { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
+          for (let i = 0; i < 20; i++) { await 잠깐(2500); if (await page.evaluate(() => document.querySelectorAll('[data-testid="assistant-message"]').length > 0)) break; }
+          await 잠깐(3000);
+          const 시킨대화글 = await page.evaluate(() => {
+            const n = [...document.querySelectorAll('[data-testid="assistant-message"]')];
+            return n.length ? n[n.length - 1].innerText : '';
+          });
+          console.log(`  10시 ↪ 오늘 실행에 기사가 없어 09:20 에 시킨 대화를 읽었다 — ${기사인가(시킨대화글) ? '기사다' : '기사가 아니다'} (${줄[1]})`);
+          if (기사인가(시킨대화글)) 본문 = 시킨대화글;
+        }
+      } catch { /* 적어 둔 줄이 없으면 평소대로 간다 */ }
+    }
     if (!기사인가(본문)) {
       /* 🔴 [2026-10-03] 글자 수만 적으면 «고장»인지 «바르게 안 쓴 것»인지 못 가린다.
          그날 「09시 ⬜ 기사가 아니다 (114자)」만 보고 브라우저를 열어 확인해야 했고,
