@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
+import { 한갈래넣기 } from './lib/중부매일-묶음관련.mjs';
 
 const 뿌리 = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const 인자 = (이름, 기본 = '') => {
@@ -27,6 +28,48 @@ const 인자 = (이름, 기본 = '') => {
 const 쉰다 = (밀리) => new Promise((끝) => setTimeout(끝, 밀리));
 const 등록주소 = 'https://cms.jbnews.com/news/adminArticleWriteForm.html?mode=input';
 export const 수정주소 = (번호) => 'https://cms.jbnews.com/news/adminArticleWriteForm.html?mode=modify&idxno=' + 번호;
+
+/**
+ * 🔴 원고 검사 — 사장님 2026-12-03 「날씨 기사: (1) 제목/부제에 4일, 충청권 대체로 맑고 아침 영하권… 등 중복해서 쓰지마
+ *   (2) 800자 안됨 (3) 관련기사에 최근 날씨 기사 한 건 안넣음」
+ *   첫걸음(새 번호를 잡기) «전»에 돈다. 걸리면 번호를 잡지 않고 멈춘다.
+ *   · 날씨: 부제에 제목의 날짜(「4일」)·제목의 낱말을 다시 쓰지 않는다. 「아침」「낮」처럼 시간대 말만 예외다
+ *           (사장님 수정본 1517318 — 제목 「…아침 0도 안팎으로 쌀쌀…」 · 부제 「아침 -1~0도 일교차 16~18도…」)
+ *   · 날씨: 본문 문단을 공백 빼고 800자 이상
+ *   · 모든 기사: 관련기사 번호가 하나 이상
+ */
+const 시간대말 = new Set(['아침', '낮', '낮엔', '밤', '오전', '오후', '저녁', '새벽']);
+export function 원고검사(것) {
+  const 탈 = [];
+  const 제목 = String(것?.제목 || '');
+  const 부제 = String(것?.부제 || '');
+  if (!(것?.관련기사 || []).filter((x) => /^[0-9]{6,9}$/.test(String(x))).length) 탈.push('관련기사 번호가 없다');
+  if (/^\[날씨\]/.test(제목)) {
+    const 날말 = 제목.match(/[0-9]{1,2}일/g) || [];
+    for (const 날 of 날말) if (부제.includes(날)) 탈.push('부제에 제목의 날짜 「' + 날 + '」를 또 썼다');
+    const 낱말들 = 제목.replace(/^\[날씨\]/, '').split(/[\s,·…]+/).map((x) => x.trim()).filter((x) => x.length >= 2);
+    const 겹침 = 낱말들.filter((x) => !시간대말.has(x) && !/[0-9]/.test(x) && 부제.includes(x));
+    if (겹침.length) 탈.push('부제가 제목 낱말을 되풀이한다 — ' + 겹침.join(', '));
+    const 글수 = (것.문단 || []).join('').replace(/\s/g, '').length;
+    if (글수 < 800) 탈.push('본문이 공백 빼고 ' + 글수 + '자다(800자 미만)');
+  }
+  return 탈;
+}
+
+if (process.argv.includes('--자가시험')) {
+  let 틀림 = 0;
+  const 본다 = (이름, 참) => { console.log((참 ? '  OK   ' : '  FAIL ') + 이름); if (!참) 틀림 += 1; };
+  const 긴글 = ['가'.repeat(820)];
+  const 오늘것 = { 제목: '[날씨] 4일 청주·대전 아침 영하권, 낮엔 맑고 포근', 부제: '4일 충청권 대체로 맑고 아침 영하권…청주 영하 1도·충주 영하 1도·대전 0도, 낮엔 12~14도로 포근', 문단: ['가'.repeat(700)], 관련기사: [] };
+  const 탈 = 원고검사(오늘것);
+  본다('12-03 원고는 세 가지 다 걸린다', 탈.length === 4 && 탈.some((x) => /날짜/.test(x)) && 탈.some((x) => /되풀이/.test(x)) && 탈.some((x) => /800/.test(x)) && 탈.some((x) => /관련기사/.test(x)));
+  const 사장님판 = { 제목: '[날씨] 2일 충청권 아침 0도 안팎으로 쌀쌀, 낮엔 16~17도로 포근', 부제: '아침 -1~0도 일교차 16~18도…강수확률 최대 30%', 문단: 긴글, 관련기사: ['1517191'] };
+  본다('사장님 수정본 1517318 은 통과한다', 원고검사(사장님판).length === 0);
+  본다('스포츠는 관련기사만 본다', 원고검사({ 제목: '여자배구 도로공사 선두', 부제: '도로공사', 문단: ['짧다'], 관련기사: ['1517388'] }).length === 0);
+  본다('스포츠도 관련기사가 없으면 걸린다', 원고검사({ 제목: '여자배구', 부제: '', 문단: [], 관련기사: [] }).length === 1);
+  console.log(틀림 ? '\nFAILED ' + 틀림 : '\nall passed');
+  process.exit(틀림 ? 1 : 0);
+}
 
 const 기사길 = 인자('기사');
 if (!기사길) { console.error('⛔ --기사=<json> 을 준다'); process.exit(1); }
@@ -182,6 +225,8 @@ if (process.argv.includes('--본다')) {
 
 /* ── 첫걸음: 새로 열어 사진·글·분류·기자·상태·키워드를 넣고 저장한다 ── */
 if (process.argv.includes('--첫걸음')) {
+  const 원고탈 = 원고검사(기사);
+  if (원고탈.length) { console.error('🔴 원고 검사에 걸렸다 — 번호를 잡지 않았다\n  · ' + 원고탈.join('\n  · ')); process.exit(1); }
   for (const 장 of 기사.사진) {
     if (!fs.existsSync(path.resolve(뿌리, 장.파일))) { console.error('🔴 사진 파일이 없다 — ' + 장.파일); process.exit(1); }
   }
@@ -483,6 +528,18 @@ if (process.argv.includes('--셋째걸음')) {
     const 뼈대 = String(await 재기(붙음, '(() => (CKEDITOR.instances.FCKeditor1.getData() || "").replace(/<p>([^<]{0,14})[^<]*<\\/p>/g, "<p>$1…</p>").split(/\\s+/).join(" ").slice(0, 1800))()', 20000));
     console.log('■ 본문 뼈대 — ' + 뼈대);
 
+    /* 🔴 사장님 2026-12-03 「관련기사에 최근 날씨 기사 한 건 안넣음」 — 이 도구에 관련기사 걸음이 아예 없었다.
+       저장 «전»에 관련기사 창을 열어 원고가 고른 번호를 넣는다. 창에는 출고된 기사만 보인다.
+       못 넣었으면 저장은 하되 🔴 로 남겨 보고에 적는다 */
+    let 관련결과 = '';
+    try {
+      관련결과 = await 한갈래넣기(붙음, {
+        갈래: '관련', 내종류: '띠별', 기사번호: 번호, 내날: new Date().toLocaleDateString('sv-SE'),
+        번호들: (기사.관련기사 || []).map(String), 최대쪽: 10,
+      });
+    } catch (관련오류) { 관련결과 = '🔴 ' + String(관련오류.message).slice(0, 80); }
+    console.log('■ 관련기사 — ' + (/^넣었다/.test(관련결과) ? '' : '🔴 못 넣었다 · ') + 관련결과);
+
     await 재기(붙음, [
       '(() => { const d = document; const r = d.querySelector("#recog-c"); if (!r) return "미승인 칸이 없다";',
       '  r.click(); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); const lb = d.querySelector("label[for=recog-c]"); if (lb) lb.click(); return "눌렀다"; })()',
@@ -505,7 +562,7 @@ if (process.argv.includes('--셋째걸음')) {
     console.log('■ 저장 — ' + 누름);
     await 쉰다(10000);
     await 자리잡기(붙음, { 최대: 30000 });
-    return { 뒤주소: String(await 재기(붙음, 'location.href', 20000)) };
+    return { 뒤주소: String(await 재기(붙음, 'location.href', 20000)), 관련기사: 관련결과 };
   });
   console.log(JSON.stringify(결과, null, 1));
 }
