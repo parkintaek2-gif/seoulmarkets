@@ -1,0 +1,37 @@
+diff --git a/server.js b/server.js
+index 7053137c..dfdfda4a 100644
+--- a/server.js
++++ b/server.js
+@@ -2884,6 +2884,12 @@ function 언어갈래알리기(html, req) {
+     const 민길 = String(req.path || '/').replace(/\/+$/, '') || '/';
+     const 길 = /\/$/.test(String(req.path || '')) && 민길 !== '/' ? `${민길}/` : 민길;
+     const 되는곳 = 언어되는길().has(길) || 언어되는길().has(민길);
++    /* 🔴 [2026-12-03 · 5번] **확장자 없는 주소(`/saju?lang=en`)가 자기를 정본이라 했다.**
++       한국어 정본·사이트맵은 `/saju.html` 인데, 외국어는 `/saju?lang=en` 과 `/saju.html?lang=en`
++       두 주소가 서로 자기가 정본이라 해서 구글 눈에 같은 지면이 두 묶음으로 갈렸다
++       (28일 구글 노출: 외국어 지면 0회). ⇒ hreflang·canonical 은 사이트맵과 같은 `.html` 주소로 낸다. */
++    const 정본길 = (민길 !== '/' && !/\/$/.test(길) && !/\.[a-z0-9]+$/i.test(민길) && 언어되는길().has(민길 + '.html'))
++      ? 민길 + '.html' : 길;
+ 
+     /* ① 문서 말을 손님이 고른 것으로 — ⛔ 번역기가 없는 지면에는 안 적는다.
+          한국어가 나오는데 `lang="ja"` 라고 적으면 손님도 크롤러도 속는다. */
+@@ -2899,8 +2905,8 @@ function 언어갈래알리기(html, req) {
+        ⚠ 지면 쪽에서 `<a hreflang>` 을 쓰는 것은 흠이 아니다 — 이 자가 가려야 한다. */
+     if (되는곳 && !/<link[^>]+rel="alternate"[^>]+hreflang=/i.test(html)) {
+       const 줄들 = 낼말들
+-        .map((l) => `<link rel="alternate" hreflang="${l}" href="${밑주소}${길}${l === 'ko' ? '' : '?lang=' + l}">`)
+-        .concat(`<link rel="alternate" hreflang="x-default" href="${밑주소}${길}">`)
++        .map((l) => `<link rel="alternate" hreflang="${l}" href="${밑주소}${정본길}${l === 'ko' ? '' : '?lang=' + l}">`)
++        .concat(`<link rel="alternate" hreflang="x-default" href="${밑주소}${정본길}">`)
+         .join('\n');
+       html = html.replace(/<\/head>/i, 줄들 + '\n</head>');
+     }
+@@ -2936,7 +2942,7 @@ function 언어갈래알리기(html, req) {
+          그러면 hreflang 을 아무리 붙여도 색인되는 지면은 여전히 한 장이다.
+        ⚠ 한국어(ko)일 때는 손대지 않는다 — 원래 주소가 맞다. */
+     if (되는곳 && 고른말 !== 'ko') {
+-      const 새주소 = `${밑주소}${길}?lang=${고른말}`;
++      const 새주소 = `${밑주소}${정본길}?lang=${고른말}`;
+       if (/<link[^>]+rel=["']canonical["']/i.test(html)) {
+         html = html.replace(/(<link[^>]+rel=["']canonical["'][^>]*href=")[^"]*(")/i, `$1${새주소}$2`);
+       } else {
