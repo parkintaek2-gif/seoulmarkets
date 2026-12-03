@@ -563,6 +563,7 @@ export const GET: APIRoute = () => {
     { path: '/natural-decrease-by-province-2026', priority: '0.8', changefreq: 'monthly' },
     { path: '/births-by-city-2025', priority: '0.8', changefreq: 'monthly' },
     { path: '/mother-age-by-city-2025', priority: '0.7', changefreq: 'monthly' },
+    { path: '/mother-age-distribution-2025', priority: '0.7', changefreq: 'yearly' },
     { path: '/freshman-fill-by-province', priority: '0.8', changefreq: 'yearly' },
     { path: '/university-employment-by-province', priority: '0.8', changefreq: 'yearly' },
     { path: '/university-dropout-by-province', priority: '0.7', changefreq: 'yearly' },
