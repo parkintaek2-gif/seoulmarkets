@@ -38,6 +38,23 @@ export const 수정주소 = (번호) => 'https://cms.jbnews.com/news/adminArticl
  *   · 날씨: 본문 문단을 공백 빼고 800자 이상
  *   · 모든 기사: 관련기사 번호가 하나 이상
  */
+/** 관련기사 번호의 공개 제목을 읽어 앞 세 낱말을 검색어로 쓴다 — 창 목록은 최신 200줄까지만 넘겨 볼 수 있다 */
+async function 관련검색어(관번호) {
+  try {
+    const 글 = await (await fetch('https://www.jbnews.com/news/articleView.html?idxno=' + 관번호)).text();
+    const 제목 = ((글.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '').replace(/&[a-z#0-9]+;/g, ' ');
+    /* 여러 낱말은 띄어쓰기까지 같아야 걸린다(제목에 빈칸이 둘인 곳이 있다). 가장 긴 낱말 하나로 찾는다 */
+    return 제목.split(/[\s'"‘’“”…·,]+/).filter(Boolean).sort((가, 나) => 나.length - 가.length)[0] || '';
+  } catch { return ''; }
+}
+async function 관련을넣는다(붙음, 내번호, 번호들) {
+  const 말 = [];
+  for (const 관 of 번호들) {
+    const 검색어 = await 관련검색어(관);
+    말.push(관 + ' ' + await 한갈래넣기(붙음, { 갈래: '관련', 내종류: '띠별', 기사번호: 내번호, 내날: new Date().toLocaleDateString('sv-SE'), 번호들: [관], 검색어, 최대쪽: 3 }));
+  }
+  return 말.every((x) => / 넣었다/.test(x)) ? '넣었다 · ' + 말.join(' · ') : 말.join(' · ');
+}
 const 시간대말 = new Set(['아침', '낮', '낮엔', '밤', '오전', '오후', '저녁', '새벽']);
 export function 원고검사(것) {
   const 탈 = [];
@@ -533,10 +550,7 @@ if (process.argv.includes('--셋째걸음')) {
        못 넣었으면 저장은 하되 🔴 로 남겨 보고에 적는다 */
     let 관련결과 = '';
     try {
-      관련결과 = await 한갈래넣기(붙음, {
-        갈래: '관련', 내종류: '띠별', 기사번호: 번호, 내날: new Date().toLocaleDateString('sv-SE'),
-        번호들: (기사.관련기사 || []).map(String), 최대쪽: 10,
-      });
+      관련결과 = await 관련을넣는다(붙음, 번호, (기사.관련기사 || []).map(String));
     } catch (관련오류) { 관련결과 = '🔴 ' + String(관련오류.message).slice(0, 80); }
     console.log('■ 관련기사 — ' + (/^넣었다/.test(관련결과) ? '' : '🔴 못 넣었다 · ') + 관련결과);
 
@@ -750,6 +764,30 @@ if (process.argv.includes('--사진넣기')) {
     return { 뒤주소 };
   });
   console.log(JSON.stringify(결과, null, 1));
+}
+
+/* ── 관련넣기: 이미 저장된 기사에 관련기사만 넣는다 (2026-12-03) ──
+   관련기사 창의 저장은 그 칸만 서버에 바로 적는다(lib/중부매일-묶음관련.mjs 머리말). 기사 «저장»은 누르지 않는다.
+   ⇒ 넣은 뒤 화면을 새로 열어 그 칸에 정말 남았는지 읽어 본다. */
+if (process.argv.includes('--관련넣기')) {
+  const 번호 = 인자('번호');
+  if (!/^[0-9]{6,9}$/.test(번호)) { console.error('⛔ --번호= 를 준다'); process.exit(1); }
+  const 번호들 = (기사.관련기사 || []).map(String);
+  if (!번호들.length) { console.error('⛔ 기사 자료에 관련기사가 없다'); process.exit(1); }
+  const 넣음 = await 새탭에서(수정주소(번호), async (붙음) => {
+    대화상자받기(붙음);
+    await 자리잡기(붙음, { 최대: 45000 });
+    if (!(await 편집기기다린다(붙음))) return '편집기가 안 떴다';
+    return 관련을넣는다(붙음, 번호, 번호들);
+  });
+  console.log('■ 관련기사 넣기 — ' + 넣음);
+  const 남음 = await 새탭에서(수정주소(번호), async (붙음) => {
+    대화상자받기(붙음);
+    await 자리잡기(붙음, { 최대: 45000 });
+    await 쉰다(3000);
+    return String(await 재기(붙음, '(() => JSON.stringify([...(document.querySelector("#relation-ul") || { querySelectorAll: () => [] }).querySelectorAll("li")].map((li) => li.getAttribute("data-target_idxno"))))()', 20000));
+  });
+  console.log('■ 새로 열어 읽은 관련기사 — ' + 남음 + (번호들.every((n) => 남음.includes(n)) ? ' ✅ 남았다' : ' 🔴 안 남았다'));
 }
 
 /* ── 키워드넣기: 이미 있는 기사에 빠진 키워드만 넣고 저장한다 ──
