@@ -16,9 +16,12 @@ try {
     try {
       await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }); await wait(2800);
       const hosts = await p.evaluate((engine) => {
-        const sel = engine === 'google' ? '#search a[href^="http"] h3' : 'li.b_algo h2 a';
+        const sel = engine === 'google' ? '#search a[href] h3' : 'li.b_algo h2 a';
         const out = [];
-        for (const e of document.querySelectorAll(sel)) { const a = engine === 'google' ? e.closest('a') : e; let h = ''; try { const u = new URL(a.href); h = u.hostname; if (/bing\.com$/.test(h)) { const c = a.closest('li') && a.closest('li').querySelector('cite'); h = c ? c.innerText.replace(/^https?:\/\//, '').split(/[\/ ›]/)[0] : h; } } catch (e2) {} if (h) out.push(h.replace(/^www\./, '')); }
+        for (const e of document.querySelectorAll(sel)) { const a = engine === 'google' ? e.closest('a') : e; let h = ''; try { const u = new URL(a.href); h = u.hostname;
+          // 2026-12-03 5번: 구글 결과 링크가 /goto?url=<암호> 로 바뀌어 호스트가 전부 google.com 으로 읽혔다. 결과 칸의 cite(보이는 주소)에서 읽는다
+          if (engine === 'google' && /(^|\.)google\.[a-z.]+$/.test(h) && /^\/(goto|url)$/.test(u.pathname)) { let n = a, c = null; for (let i = 0; i < 8 && n && !c; i++) { n = n.parentElement; c = n && n.querySelector('cite'); } h = c ? c.innerText.replace(/^https?:\/\//, '').split(/[\/ ›]/)[0].trim() : ''; }
+          if (/bing\.com$/.test(h)) { const c = a.closest('li') && a.closest('li').querySelector('cite'); h = c ? c.innerText.replace(/^https?:\/\//, '').split(/[\/ ›]/)[0] : h; } } catch (e2) {} if (h && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(h.trim())) out.push(h.replace(/^www\./, '')); }
         return out;
       }, engine);
       const blocked = !hosts.length ? await p.evaluate(() => /captcha|unusual traffic|비정상적인 트래픽/i.test(document.body.innerText)) : false;
