@@ -3587,6 +3587,28 @@ try {
 
     if (시험만) { console.log(`  ${시}시 🔎 보낼 것 — ${메일제목(날, 시, 제목)} (${본문.length}자 · ${나이})`); 거둠++; continue; }
 
+    /* 🔴🔴 [2026-12-04 · 사장님] 「cms에 날씨기사 넣어야지, 왜 이메일을 보내나?」
+       날씨 회차는 메일로 보내지 않는다. CMS 에 미승인으로 넣는 자를 부른다.
+       ⇒ scripts/중부매일-날씨-등록한다.mjs (그 자가 이미 넣었으면 건너뛴다) */
+    if (날씨회차인가(시)) {
+      try {
+        const 등록출력 = execFileSync('node', [path.join(뿌리, 'scripts', '중부매일-날씨-등록한다.mjs')],
+          { cwd: 뿌리, encoding: 'utf8', stdio: 'pipe', timeout: 1500000 });
+        const 끝줄 = String(등록출력).trim().split('\n').slice(-1)[0];
+        console.log(`  ${시}시 🗞 날씨 — 메일 대신 CMS 미승인 입력: ${끝줄}`);
+        const 날씨자국 = `${new Date().toLocaleString('ko-KR')}\n[CMS등록·메일안보냄] ${메일제목(날, 시, 제목)}\n`
+          + `받는곳 (메일 안 보냄 — CMS)\n소재 ${[...소재낱말(제목, 본문)].join(' ')}\n인물 \n예고종목 \n`;
+        if (fs.existsSync(자국)) fs.appendFileSync(자국, `\n${날씨자국}`, 'utf8');
+        else fs.writeFileSync(자국, 날씨자국, 'utf8');
+        거둠++;
+      } catch (e) {
+        console.log(`  ${시}시 🔴 날씨 CMS 입력 실패 — ${String(e?.stdout ?? e?.message ?? e).trim().split('\n').slice(-2).join(' ')}`);
+        console.log('         ⛔ 그래도 메일로 보내지 않는다 — 다음 거둠에서 다시 넣는다');
+        없음++;
+      }
+      continue;
+    }
+
     /* 🔴🔴 [2026-09-26] **보내기 전에 데스킹을 거친다.**
        사장님이 이 기사를 손수 데스킹 프로젝트에 복사해 넣어 검토하시고 말씀하셨다 —
        「팩트가 틀리는 경우가 많다」 · 「⚠️ 데스크 확인 필요 >> 직접 확인 후 수정해라고
