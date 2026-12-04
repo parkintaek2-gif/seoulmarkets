@@ -39,6 +39,7 @@ export const 서식주소 = (번호) => 'https://cms.jbnews.com/news/adminArticl
  *   메일은 `parkintaek0521@jbnews.com` 그대로였다. 그래서 메일도 내가 넣는다.
  */
 export const 이지효 = { id: 'jhlee', 이름: '이지효 기자', 메일: 'jhlee@jbnews.com' };
+export const 이장희 = { id: 'dlqm92', 이름: '이장희 기자', 메일: 'dlqm92@jbnews.com' };   /* 2026-12-03 등록 1517589 에서 읽은 값 */
 export const 오피니언 = 'S1N7';
 export const 외부칼럼 = 'S2N149';
 export const 시민기자칼럼 = 'SRN593';
@@ -193,6 +194,8 @@ export async function 한건바꾸기(번호, 바랄것) {
     let 전 = null;
     try { 전 = JSON.parse(String(await 재기(붙음, 상태글, 25000))); } catch { 전 = null; }
     if (!전) return { 된것: false, 말: '🔴 기사를 못 읽었다' };
+    /* ⛔ 미승인 기사는 저장하지 않는다 — 아래에서 승인 칸을 켜므로 저장하면 그대로 나간다 */
+    if (바랄것.승인일때만 && !전.승인) return { 된것: false, 전, 말: '⏸ 미승인 기사라 건드리지 않았다' };
 
     const 한말 = [];
     if (바랄것.기자) {
@@ -377,7 +380,22 @@ function 할것들(일) {
     번호들.push({ 번호: '1499701', 제목: '멍석 김문태의 동심화 - 큰일날 뻔' });
     return 번호들.map((x) => ({ ...x, 바랄것: { 섹션1: 오피니언, 섹션2: 외부칼럼, 연재: 문화칼럼 } }));
   }
-  throw new Error('--일 은 1·2·3 가운데 하나다');
+  if (일 === '4') {
+    /* 🔴 사장님 2026-11-30 「이미 나간 기사도 바꿀 때 이지효 기사가 아닌 이장희 기자로 바꿔」
+       대상은 1번 일과 같은 102건(10월 47 · 11월 55, e스포츠 뺌). 두 달 모두 70건 안이라 전부 이장희다. */
+    const 전부 = JSON.parse(fs.readFileSync('docs/자국/중부매일-박인택-스포츠-20261125.json', 'utf8'));
+    const 뺀것 = new Set(JSON.parse(fs.readFileSync('docs/자국/중부매일-박인택-e스포츠-뺀것.json', 'utf8')).map((x) => String(x.번호)));
+    /* 🔴 사장님 2026-12-04 「10월 스포츠 기사는 초과분 18개만 이장희로 바꿔」
+       박인택 기자 10월 88건 − 70 = 18. 10월은 날짜가 늦은 18건만 바꾼다(71번째부터가 초과분). */
+    const 스포츠 = 전부.filter((x) => !뺀것.has(String(x.번호)));
+    const 시월 = 스포츠.filter((x) => String(x.날짜).startsWith('2026-10'))
+      .sort((a, b) => String(b.날짜).localeCompare(String(a.날짜))).slice(0, 18);
+    const 고른 = new Set([...스포츠.filter((x) => !String(x.날짜).startsWith('2026-10')), ...시월].map((x) => String(x.번호)));
+    return 스포츠.filter((x) => 고른.has(String(x.번호)))
+      .map((x) => ({ 번호: x.번호, 제목: x.제목,
+        바랄것: { 기자: 이장희, 본문기자: { 옛: '(?:박인택|이지효)', 새: '이장희' }, 승인일때만: true } }));
+  }
+  throw new Error('--일 은 1·2·3·4 가운데 하나다');
 }
 
 if (직접실행인가() && process.argv.includes('--일')) {
