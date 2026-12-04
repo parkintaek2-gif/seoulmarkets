@@ -55,7 +55,8 @@ await 새탭에서('https://claude.ai/recents', async (c) => {
   await 자리잡기(c, { 최대: 45000 }); await 쉰다(4000);
   const 목록 = JSON.parse(String(await 재기(c, '(async () => { const r = await fetch("/api/organizations/' + 조직 + '/cowork/scheduled_tasks", { headers: { accept: "application/json" } }); const j = await r.json(); const a = Array.isArray(j) ? j : (j.data || j.scheduled_tasks || j.items || []); return JSON.stringify(a.map((t) => ({ id: t.id, 이름: t.name || "", cron: t.cron_expression || "", 켜짐: t.enabled, 마지막: t.last_fired_at || "" }))); })()', 60000)));
   for (const t of 목록.filter((x) => /^(스포츠|날씨|e스포츠|스토브리그|로또)/.test(x.이름))) {
-    if (!t.켜짐) { 탈.push(t.이름 + ' — 꺼져 있다'); continue; }
+    /* 사장님이 멈추신 회차(2026-12-04 「날씨 기사 일단 정지」 등)는 꺼진 채로 둔다 — 알리지 않는다 */
+    if (!t.켜짐) continue;
     const 시각 = 오늘시각(t.cron);
     if (시각 === null || 지금분 < 시각 + 20) continue;
     const 마지막 = t.마지막 ? new Date(t.마지막) : null;
