@@ -261,6 +261,17 @@ if (process.argv.includes('--첫걸음')) {
     if (!어디) return { 멈춤: '화면이 끝내 답하지 않았다 — 아무것도 넣지 않았다' };
     if (/adminLoginForm/.test(어디)) return { 멈춤: '로그인 화면이다 — ' + 어디 };
     if (!(await 편집기기다린다(붙음))) return { 멈춤: '편집기가 안 떴다' };
+    /* 🔴🔴 사장님 2026-12-04 「스포츠 기사가 70건/월 초과하면 안된다」
+       올리기 전에 이 기자의 이번 달 일반 기사(보도자료 섹션 제외) 수를 CMS 목록에서 센다. 70건이면 올리지 않는다. */
+    {
+      const 지금 = new Date(); const 두 = (n) => String(n).padStart(2, '0');
+      const 시작 = 지금.getFullYear() + '-' + 두(지금.getMonth() + 1) + '-01';
+      const 끝 = 지금.getFullYear() + '-' + 두(지금.getMonth() + 1) + '-' + 두(new Date(지금.getFullYear(), 지금.getMonth() + 1, 0).getDate());
+      const 이름 = String(기사.기자.user_name || '').replace(/\s*기자$/, '');
+      const 셈 = JSON.parse(String(await 재기(붙음, '(async () => { let 일반 = 0, 전체 = 0; for (let p = 1; p <= 10; p++) { const u = "/news/articleList.html?sc_area=A&sc_sdate=' + 시작 + '&sc_edate=' + 끝 + '&view_type=sm&sc_order_by=E&sc_user_name=" + encodeURIComponent(' + JSON.stringify(이름) + ') + "&page=" + p; const d = new DOMParser().parseFromString(await (await fetch(u, { credentials: "include" })).text(), "text/html"); const 줄 = [...d.querySelectorAll("ul.type2 > li")].filter((li) => li.querySelector("a[href*=idxno]")); if (!줄.length) break; for (const li of 줄) { const by = li.querySelector(".byline"); const 섹션 = by ? ((by.children[0] || {}).textContent || "").trim() : ""; const 기자 = by ? ((by.children[1] || {}).textContent || "").trim() : ""; if (!기자.startsWith(' + JSON.stringify(이름) + ')) continue; 전체 += 1; if (섹션 !== "보도자료") 일반 += 1; } if (줄.length < 20) break; } return JSON.stringify({ 일반, 전체 }); })()', 120000)));
+      console.log('■ ' + 이름 + ' 기자 이번 달 일반 기사 ' + 셈.일반 + '건(전체 ' + 셈.전체 + '건) — 한도 70건');
+      if (셈.일반 >= 70) return { 멈춤: '🔴 ' + 이름 + ' 기자 이번 달 일반 기사가 이미 ' + 셈.일반 + '건이다 — 70건을 넘길 수 없어 올리지 않았다(사장님 2026-12-04 「스포츠 기사가 70건/월 초과하면 안된다」)' };
+    }
     const 잡은번호 = String(await 재기(붙음, '(document.getElementsByName("idxno")[0] || {}).value || ""', 15000));
     console.log('■ 잡은 기사번호 — ' + (잡은번호 || '(화면에 없음)'));
 
