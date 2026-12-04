@@ -104,6 +104,9 @@ for (const s of 쌍.sort((x, y) => y.점 - x.점)) {
 const 안넣음파일 = 'docs/중부매일-원고-입력안함.txt';
 const 안넣음 = fs.existsSync(안넣음파일) ? fs.readFileSync(안넣음파일, 'utf8').split(/\r?\n/).map((l) => l.split('#')[0].trim()).filter(Boolean) : [];
 for (const w of 원) {
+  /* 🔴🔴 사장님 2026-12-04 「2일 전 뉴스를 오늘 올려? 그게 뉴스야?」 — 지난 날 도착한 원고는 이미 낡았다.
+     12-02 일을 다룬 모레노 원고(12-03 도착)를 12-04 에 올려 꾸중을 들었다. 오늘 도착한 원고만 «빠졌다»로 센다 */
+  if (!맞춤.has(w) && w.도착날 !== 날글(오늘)) { console.log('  ⬜ 지난 날 원고 — 이제 올리지 않는다: ' + w.제); continue; }
   if (!맞춤.has(w) && 안넣음.some((t) => 닮음(t, w.제) >= 0.8)) { console.log('  ⬜ 입력하지 않기로 한 원고 — ' + w.제); continue; }
   if (맞춤.has(w)) console.log('  ✅ ' + w.제 + '  →  ' + 맞춤.get(w));
   else { 빠진.push({ 제목: w.제, 때: w.때 }); console.log('  🔴 CMS에 없다 — ' + w.제 + ' (' + w.때 + ')'); }
