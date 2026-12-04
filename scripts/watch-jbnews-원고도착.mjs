@@ -23,10 +23,19 @@ try { 본것 = JSON.parse(fs.readFileSync(본것파일, 'utf8')); } catch { 본�
 const 처음 = !본것.length;
 
 let 줄 = [];
-await 새탭에서('https://mail.google.com/mail/u/' + (process.env.MAIL_USER || '1') + '/#search/' + encodeURIComponent('subject:"중부매일 원고" newer_than:1d'), async (c) => {
-  await 자리잡기(c, { 최대: 60000 }); await 쉰다(6000);
-  줄 = JSON.parse(String(await 재기(c, 'JSON.stringify([...document.querySelectorAll("div[role=main] tr.zA")].filter((e) => e.offsetWidth).map((r) => ({ 제목: (r.querySelector(".bog") || {}).innerText || "", 때: (r.querySelector(".xW span") || {}).title || "" })))', 20000)));
+/* ⚠ [2026-12-04 18:12] 처음 판은 18:10 부터 「원고 0건」만 냈다 — 따옴표 검색과 6초 기다림 탓으로 보고
+   mail-look-any 와 같은 검색어(따옴표 없음)로 바꾸고, 줄이 뜰 때까지 30초까지 기다린다.
+   ⛔ 0건을 그대로 믿지 않는다 — 0건이면 «못 읽었다»로 남기고 본것 목록을 건드리지 않는다 */
+let 읽었나 = false;
+await 새탭에서('https://mail.google.com/mail/u/' + (process.env.MAIL_USER || '1') + '/#search/' + encodeURIComponent('subject:중부매일 원고 newer_than:1d'), async (c) => {
+  await 자리잡기(c, { 최대: 60000 });
+  for (let i = 0; i < 10; i += 1) {
+    await 쉰다(3000);
+    줄 = JSON.parse(String(await 재기(c, 'JSON.stringify([...document.querySelectorAll("div[role=main] tr.zA")].filter((e) => e.offsetWidth).map((r) => ({ 제목: (r.querySelector(".bog") || {}).innerText || "", 때: (r.querySelector(".xW span") || {}).title || "" })))', 20000)));
+    if (줄.length) { 읽었나 = true; break; }
+  }
 });
+if (!읽었나) { console.log(new Date().toLocaleString('ko-KR') + ' ⚠ 원고 목록을 못 읽었다(0줄) — 다음 회에 다시 본다'); process.exit(0); }
 const 열쇠 = (x) => x.제목 + '|' + x.때;
 const 새것 = 줄.filter((x) => /중부매일 원고/.test(x.제목) && !본것.includes(열쇠(x)));
 for (const x of 새것) {
