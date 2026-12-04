@@ -65,14 +65,22 @@ await 새탭에서('https://claude.ai/recents', async (c) => {
     if (!다시) {
       await c.보내기('Page.navigate', { url: 'https://claude.ai/scheduled-task/' + t.id });
       await 자리잡기(c, { 최대: 45000 }); await 쉰다(9000);
+      /* ⚠ [2026-12-04] 「지금 실행」으로 돈 것은 last_fired_at 을 바꾸지 않는다 — 화면 「기록」의 «· 수동» 줄로 확인한다 */
       const 눌 = String(await 재기(c, '(() => { const b = [...document.querySelectorAll("button")].find((e) => /지금 실행/.test(e.innerText || "")); if (!b) return "단추 없음"; b.click(); return "눌렀다"; })()', 20000));
+      let 시작됐다 = false;
+      for (let i = 0; i < 6 && !시작됐다; i += 1) {
+        await 쉰다(5000);
+        const 기록 = String(await 재기(c, 'document.body.innerText', 20000));
+        const 지금시 = new Date(); const 오전오후 = 지금시.getHours() < 12 ? '오전' : '오후'; const 시12 = ((지금시.getHours() + 11) % 12) + 1;
+        시작됐다 = new RegExp('오늘 ' + 오전오후 + ' ' + 시12 + ':' + 두(지금시.getMinutes()) + '\\s*·\\s*수동|오늘 ' + 오전오후 + ' ' + 시12 + ':' + 두((지금시.getMinutes() + 59) % 60) + '\\s*·\\s*수동').test(기록);
+      }
       상태.다시돌림[t.id] = 지금분;
-      적기('🔴 ' + t.이름 + ' — 예약 시각(' + 두(Math.floor(시각 / 60)) + ':' + 두(시각 % 60) + ')에 안 돌았다 → 지금 실행 ' + 눌);
+      if (시작됐다) 상태.알림[t.id] = 'started';
+      적기('🔴 ' + t.이름 + ' — 예약 시각(' + 두(Math.floor(시각 / 60)) + ':' + 두(시각 % 60) + ')에 안 돌았다 → 지금 실행 ' + 눌 + (시작됐다 ? ' · 실행 시작 확인' : ' · 🔴 실행 기록이 안 보인다'));
+      if (!시작됐다) { 탈.push(t.이름 + ' — 예약 시각에 안 돌았고, 다시 실행을 눌렀으나 실행 기록이 안 보인다'); 상태.알림[t.id] = true; }
       await c.보내기('Page.navigate', { url: 'https://claude.ai/recents' }); await 자리잡기(c, { 최대: 45000 }); await 쉰다(2000);
-    } else if (지금분 - 다시 >= 30 && !상태.알림[t.id]) {
-      탈.push(t.이름 + ' — 예약 시각에 안 돌았고, 다시 실행시킨 뒤에도 기록이 없다');
-      상태.알림[t.id] = true;
     }
+    /* 이미 다시 실행시켰고(수동 실행이 시작된 것을 봤다) 알림도 정리됐으면 그날은 더 건드리지 않는다 */
   }
 });
 fs.writeFileSync(상태파일, JSON.stringify(상태, null, 1), 'utf8');
