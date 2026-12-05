@@ -90,7 +90,7 @@ export function 잰다(본문, 분류, 기사번호, 날, 갈래) {
   const 작은그림 = (글.match(/klifemap\.ai\/astro\/[^"']+\.(?:png|jpg|jpeg|gif)/gi) || []).length;
 
   const 흠 = [];
-  if (분류 !== 바른분류) 흠.push('분류 ' + (분류 || '빈칸'));
+  if (분류 !== 바른분류 && 분류 !== 'S1N33') 흠.push('분류 ' + (분류 || '빈칸'));
   if (!사진있나) 흠.push('대표 사진 없음');
   if (!피겨감쌌나) 흠.push('figure 아님 — 설명이 안 그려진다');
   if (!캡션맞나) 흠.push('사진 설명 ' + (캡션들.length ? '다름: ' + 캡션들[0].slice(0, 40) : '없음'));
@@ -197,7 +197,7 @@ const 읽는글 = [
   '  } catch (e) {}',
   '  return JSON.stringify({',
   '    제목: v("input[name=title], #title"),',
-  '    분류: 작은 ? 작은.value : "",',
+  '    분류: ((document.querySelector("#sectionCode") || {}).value === "S1N33") ? "S1N33" : (작은 ? 작은.value : ""),',   /* 2026-12-05 — 1차 S1N33 도 바른 자리다 */
   '    승인: 승인,',
   '    예약: (v("input[name=articleDate]") + " " + v("input[name=articleTime]")).trim(),',
   '    본문길이: 본문.length,',

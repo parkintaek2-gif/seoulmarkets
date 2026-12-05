@@ -58,11 +58,11 @@ export function 직접실행인가(argv1 = process.argv[1], 나 = import.meta.ur
 
 export const 크롬프로필경로 = 'C:\\Users\\User\\AppData\\Local\\klm-cms-chrome';
 export const 등록주소 = 'https://cms.jbnews.com/news/adminArticleWriteForm.html?mode=input';
-export const 큰섹션 = 'S1N29';    /* 기획·특집 */
+export const 큰섹션 = 'S1N33';    /* 오늘의 운세(자동생성) — 사장님 2026-12-05 「1차 오늘의 운세(자동분류)=S1N33 로 통합해」 「월요일 오후 2시에 분류 자동생성으로 바꿔」. 다음 등록은 12-12 주간분이라 그 전에 쓰일 일이 없다 */
 /* 🔴 [2026-11-20 · 사장님] 「<섹션분류: 1차섹션: 기획특집, 2차섹션: 운세>로 해」
    ⚠ 여기에 「연재」라고 적혀 있었는데 CMS 의 실제 라벨은 «운세»다(라이브 실측).
      값은 처음부터 맞았고 이름만 틀렸다. 이름이 틀리면 다음 사람이 다른 코드를 찾는다. */
-export const 작은섹션 = 'S2N157';  /* 운세 */
+export const 작은섹션 = '';        /* S1N33 밑에는 2차가 없다. ⛔ 옛 S2N157 은 «연재»다 — 11-23 이후에도 여기 남아 운세가 연재로 들어갔다(2026-12-05 실측) */
 export const 통보주소 = 'parkintaek2@gmail.com';
 
 const 여기 = path.dirname(fileURLToPath(import.meta.url));
@@ -558,7 +558,7 @@ if (직접실행인가() && process.argv.includes('--자체검사')) {
     return t.y === 2026 && t.m === 11 && t.d === 20;
   })());
   검('시각문자열이 KST 꼴이다', 시각문자열(new Date(2026, 10, 20, 0, 1)) === '2026-11-20 00:01');
-  검('🔴 분류가 기획·특집 > 운세다 (사장님 2026-11-20)', 큰섹션 === 'S1N29' && 작은섹션 === 'S2N157');
+  검('🔴 분류가 오늘의 운세(자동생성) S1N33 이다 — 옛 S2N157(연재)·S2N203 이 아니다 (사장님 2026-12-05)', 큰섹션 === 'S1N33' && 작은섹션 === '');
   검('등록 주소가 새 기사 자리다', 등록주소.includes('mode=input'));
   검('알릴 곳이 지메일이다 — ⛔ 네이버로 보내지 않는다',
     통보주소 === 'parkintaek2@gmail.com' && !통보주소.includes('naver'));
